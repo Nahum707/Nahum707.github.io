@@ -1,270 +1,505 @@
 <!DOCTYPE html>
-<!-- saved from url=(0050)file:///C:/Users/User/Downloads/plan_norm_ru2.html -->
-<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>План подготовки к ЕГЭ 2027</title>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>План подготовки к ЕГЭ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
+:root{
+  --bg:#0b0b0f; --acc:#a78bfa; --acc2:#8b7cf6; --warm:#c2645c;
+  --tx:#e8e6f0; --tx2:#9d99ad; --card:rgba(255,255,255,.045);
+  --brd:rgba(255,255,255,.09); --ok:#7fd1a8; --bad:#e08a8a;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--tx);font-family:-apple-system,'SF Pro Display','Segoe UI',Roboto,sans-serif;padding:24px 16px 120px}
-.wrap{max-width:860px;margin:0 auto}
-h1{font-size:28px;font-weight:700;letter-spacing:-.5px;text-align:center}
-.ico{vertical-align:-2.5px;margin-right:3px}
-
-.seg{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
-.seg button{background:var(--card);border:1px solid var(--bd);color:var(--mut);font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;cursor:pointer;transition:.2s;white-space:nowrap}
-.seg button.on{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
-.shead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.shead h2{font-size:20px}
-.range{color:var(--mut);font-size:13px;margin-top:4px}
-.bar{height:8px;background:var(--btn);border-radius:4px;margin:12px 0 8px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:4px;transition:.3s}
-.stat{font-size:13px;color:var(--mut)}
-.stat b{color:var(--w)}
-.views{display:flex;gap:8px;margin:12px 0}
-.views button{background:var(--btn);border:0;color:var(--mut);font-size:13px;font-weight:600;padding:6px 14px;border-radius:999px;cursor:pointer}
-.views button.on{background:var(--acc);color:var(--onAcc)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chips button{background:var(--chip);border:1px solid var(--chipBd);color:var(--soft);font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer}
-.chips button.on{background:var(--acc);border-color:var(--acc);color:var(--onAcc)}
-.lesson{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;background:var(--lsn);margin-bottom:8px;border:1px solid transparent}
-.lesson:hover{border-color:var(--hov)}
-.lesson.done{opacity:.45}
-.cb{width:22px;height:22px;min-width:22px;border-radius:50%;border:2px solid var(--cbBd);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--w);font-size:13px}
-.cb.on{background:var(--acc2);border-color:var(--acc2);color:var(--onAcc)}
-.date{font-size:12px;color:var(--mut);min-width:88px;font-variant-numeric:tabular-nums}
-.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
-.theme{font-size:14px;flex:1}
-.lesson.done .theme{text-decoration:line-through}
-.hours{font-size:12px;color:var(--mut2);white-space:nowrap}
-a.link{color:var(--acc);text-decoration:none;font-size:16px;margin-left:2px}
-.nolink{color:var(--hov);font-size:16px;margin-left:2px;cursor:default}
-.day{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.day.past{opacity:.5}
-.dhead{display:flex;gap:8px;align-items:baseline;margin-bottom:8px}
-.dhead b{font-size:14px}
-.dhead span{color:var(--mut);font-size:12px}
-.item{display:flex;gap:8px;align-items:center;padding:4px 0;font-size:13px}
-.dot{width:9px;height:9px;min-width:9px;border-radius:50%}
-.item .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .hr{color:var(--mut2);font-size:12px}
-.tbl{width:100%;border-collapse:collapse;margin-top:10px}
-.tbl td{padding:8px 6px;border-top:1px solid var(--bd);font-size:14px}
-.tbl input{width:64px;background:var(--btn);border:1px solid var(--hov);color:var(--w);border-radius:8px;padding:5px 8px;font-size:14px;text-align:center}
-.total{font-weight:700;font-size:15px}
-.note{color:var(--mut);font-size:12px;margin-top:8px}
-.fab{position:fixed;right:20px;bottom:20px;background:var(--acc);color:var(--onAcc);border:0;font-size:15px;font-weight:700;padding:14px 20px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px var(--accSh);z-index:50}
-.panel{display:none;position:fixed;top:0;right:0;width:min(560px,100%);height:100%;background:var(--panel);border-left:1px solid var(--bd);z-index:60;overflow-y:auto;padding:18px}
-.panel.open{display:block}
-.ptabs{display:flex;gap:8px;margin-bottom:14px}
-.ptabs button{background:var(--chip);border:0;color:var(--mut);font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
-.ptabs button.on{background:var(--acc);color:var(--onAcc)}
-.erow{display:grid;grid-template-columns:86px 1fr 96px 1fr auto;gap:6px;align-items:center;background:var(--erow);border-radius:10px;padding:8px;margin-bottom:6px}
-.erow input,.erow select{background:var(--btn);border:1px solid var(--hov);color:var(--w);border-radius:7px;padding:5px 7px;font-size:12px;min-width:0}
-.erow .themeI{grid-column:2/5}
-.mv{display:flex;gap:4px}
-.mv button{background:var(--btn);border:0;color:var(--soft);border-radius:6px;width:26px;height:26px;cursor:pointer;font-size:12px}
-.pbtn{background:var(--btn);border:0;color:var(--w);font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;margin:4px 6px 4px 0}
-.pbtn.main{background:var(--acc);color:var(--onAcc)}
-.pbtn.dang{background:var(--dang)}
-textarea{width:100%;height:200px;background:var(--erow);border:1px solid var(--hov);color:var(--soft);border-radius:10px;padding:10px;font-size:12px;font-family:Menlo,monospace}
-.setin{width:100%;background:var(--btn);border:1px solid var(--hov);color:var(--w);border-radius:10px;padding:9px 12px;font-size:14px;margin:6px 0}
-h3{font-size:15px;margin:14px 0 8px}
-
-:root{--bg:#0b0b0f;--tx:#ece7e2;--soft:#d8d2cc;--mut:#9a93a0;--mut2:#6f6978;--seg:rgba(26,24,32,.55);--segOn:rgba(40,36,50,.72);--card:rgba(24,22,30,.58);--bd:rgba(255,255,255,.12);--btn:rgba(36,33,44,.72);--chip:rgba(30,27,37,.7);--chipBd:rgba(255,255,255,.15);--lsn:rgba(20,18,26,.6);--hov:rgba(255,255,255,.22);--cbBd:#6b6478;--panel:rgba(16,14,20,.88);--erow:rgba(24,22,30,.58);--dang:#5c1f26;--acc:#b48ac0;--acc2:#8ba888;--accSh:rgba(180,138,192,.28);--w:#fff;--onAcc:#141019}
-
-
-
-
-
-
-
-
-
-.exams{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.exam{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--lsn);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
-.exd{color:var(--mut);font-size:12px;margin-top:2px}
-.exl{font-weight:700;font-size:13px;color:var(--acc);white-space:nowrap}
-.hol{background:var(--card);border:1px dashed var(--hov);border-radius:14px;padding:16px;text-align:center;color:var(--soft);font-size:14px;margin-bottom:10px}
-.hol.soft{border-style:solid;opacity:.85}
-.dgroup{margin:10px 0}
-.dtitle{font-size:13px;font-weight:700;margin-bottom:6px}
-.journal{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:9px 10px;background:var(--seg);border-radius:10px;font-size:13px}
-.jlab{color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
-.jin{width:74px;background:var(--btn);border:1px solid var(--hov);color:var(--w);border-radius:8px;padding:6px 8px;font-size:14px;text-align:center}
-.jin.ok{border-color:var(--acc2)}
-.jin.low{border-color:#d9a23d}
-/* --- mobile --- */
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'PT Sans',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.blobs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.16}
+.b1{width:520px;height:520px;background:#6d5bd0;top:-160px;left:-120px}
+.b2{width:460px;height:460px;background:#3f6f5f;top:30%;right:-140px}
+.b3{width:420px;height:420px;background:#8a6f4d;bottom:-140px;left:25%}
+#orns{position:fixed;inset:0;z-index:0;pointer-events:none}
+#orns svg{position:absolute;opacity:.07}
+.orn-l{left:14px;top:0;height:100%}
+.orn-r{right:14px;top:0;height:100%}
+@media(max-width:1330px){#orns{display:none}}
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:28px 20px 60px}
+header{text-align:center;padding:26px 0 8px}
+h1{font-size:30px;letter-spacing:.4px;font-weight:700}
+.sub{color:var(--tx2);margin-top:6px;font-size:14px}
+nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:22px 0 26px}
+.nbtn{padding:10px 18px;border-radius:999px;border:1px solid var(--brd);background:var(--card);
+ color:var(--tx2);cursor:pointer;font-size:14px;font-family:inherit;transition:.2s;backdrop-filter:blur(12px)}
+.nbtn.on{color:var(--tx);background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.18)}
+.nbtn:hover{color:var(--tx)}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:22px;
+ backdrop-filter:blur(14px);box-shadow:0 18px 40px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);margin-bottom:18px}
+.card h3{font-size:16px;margin-bottom:12px;font-weight:700}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.itm{background:rgba(255,255,255,.05);border:1px solid var(--brd);border-radius:14px;padding:12px 14px;flex:1;min-width:200px;position:relative}
+.itm .bar{position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:var(--acc)}
+.itm .ic{font-size:20px;margin-right:8px}
+.itm .nm{font-weight:700;font-size:15px}
+.itm .dt{color:var(--tx2);font-size:12.5px;margin-top:3px}
+.itm .pt{color:var(--tx2);font-size:12px;margin-top:7px}
+.pbar{height:4px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .4s}
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stab{padding:8px 14px;border-radius:10px;border:1px solid var(--brd);background:var(--card);color:var(--tx2);cursor:pointer;font-family:inherit;font-size:13.5px;transition:.2s}
+.stab.on{color:var(--tx);background:rgba(255,255,255,.1)}
+.planline{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:14.5px}
+.planline:last-child{border-bottom:none}
+.planline input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);cursor:pointer}
+.planline .hrs{margin-left:auto;color:var(--tx2);font-size:12.5px}
+.hrsin{width:74px;background:rgba(255,255,255,.06);border:1px solid var(--brd);border-radius:8px;color:var(--tx);padding:6px 8px;font-family:inherit;font-size:13px}
+.bignum{font-size:34px;font-weight:700;color:var(--acc)}
+.bigrow{display:flex;gap:26px;flex-wrap:wrap}
+.bigcell{min-width:110px}
+.bigcell .lab{color:var(--tx2);font-size:12.5px;margin-bottom:4px}
+.weaklink{color:var(--acc);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3)}
+.done-phrase{margin-top:12px;padding:10px 14px;border-radius:12px;background:rgba(127,209,168,.08);
+ border:1px solid rgba(127,209,168,.25);color:var(--ok);font-size:14px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.92}50%{opacity:.65}}
 @media(max-width:640px){
-body{padding:14px 10px 96px}
-h1{font-size:22px}
-.sub{font-size:12px;margin-bottom:14px}
-.card{padding:14px}
-.shead h2{font-size:17px}
-.seg button{font-size:12.5px;padding:8px 11px}
-.lesson{gap:7px;padding:10px 8px}
-.date{min-width:64px;font-size:11px}
-.item .t{white-space:normal}
-.erow{grid-template-columns:1fr 1fr;gap:5px}
-.erow .themeI{grid-column:1/3}
-.erow .mv{grid-column:1/3;justify-content:flex-end}
-.exams{grid-template-columns:1fr}
-
-textarea{height:160px}
-.panel{padding:14px}
+ .wrap{padding:16px 12px 44px} h1{font-size:23px}
+ .card{padding:16px;border-radius:14px}
+ .itm{min-width:150px;padding:10px 12px}
+ nav{gap:7px} .nbtn{padding:8px 13px;font-size:13px}
+ .bigrow{gap:16px}
 }
-
-/* жидкое стекло */
-.card,.seg button,.lesson,.day,.erow,.exam,.journal,.panel,.fab,.jin,.pbtn,.setin,.note,.views button{backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
-.card,.panel{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 34px rgba(0,0,0,.38)}
-body::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:
- radial-gradient(640px 460px at 6% 10%,rgba(180,138,192,.17),transparent 65%),
- radial-gradient(720px 540px at 95% 88%,rgba(139,168,136,.14),transparent 65%),
- radial-gradient(520px 380px at 80% 6%,rgba(207,169,107,.09),transparent 65%)}
-/* боковой орнамент */
-#deco{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--tx)}
-#deco svg{position:absolute;opacity:.08}
-@media(max-width:1120px){#deco{display:none}}
-/* крупнее на ПК */
-@media(min-width:901px){body{zoom:1.15}}
-</style></head><body><div id="deco" aria-hidden="true">
-<svg viewBox="0 0 260 1000" preserveAspectRatio="xMidYMid slice" style="left:0;top:0;width:230px;height:100%">
-<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M20 120 q30 -28 60 0 t60 0 t60 0"></path>
-<circle cx="95" cy="300" r="26"></circle><circle cx="95" cy="300" r="46"></circle><circle cx="95" cy="300" r="66"></circle>
-<g transform="rotate(-40 70 520)"><path d="M55 495 l30 0 -15 45 z"></path></g>
-<ellipse cx="130" cy="700" rx="52" ry="20"></ellipse><ellipse cx="130" cy="700" rx="52" ry="20" transform="rotate(60 130 700)"></ellipse><ellipse cx="130" cy="700" rx="52" ry="20" transform="rotate(-60 130 700)"></ellipse><circle cx="130" cy="700" r="7"></circle>
-</g>
-<text x="26" y="880" font-size="30" font-style="italic" fill="currentColor" font-family="Georgia,serif">∫ f(x) dx</text>
-</svg>
-<svg viewBox="0 0 260 1000" preserveAspectRatio="xMidYMid slice" style="right:0;top:0;width:230px;height:100%">
-<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M40 180 h130 l-130 120 z"></path>
-<rect x="40" y="370" width="140" height="88" rx="10"></rect><path d="M85 500 h50 M110 458 v42"></path>
-<path d="M120 560 l-28 56 h22 l-14 52 42 -70 h-24 l16 -38 z"></path>
-<circle cx="70" cy="770" r="30"></circle><circle cx="105" cy="790" r="30"></circle>
-</g>
-<text x="70" y="900" font-size="40" fill="currentColor" font-family="Georgia,serif">Σ</text>
-<text x="130" y="940" font-size="40" fill="currentColor" font-family="Georgia,serif">π</text>
-</svg>
-</div><div class="wrap">
-<h1>План подготовки к ЕГЭ 2027</h1>
-<div class="seg" id="seg"><button class="on" onclick="view='today';render()">Сегодня</button><button class="" onclick="cur=0;filter='all';view='plan';render()"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg> Русский язык</button><button class="" onclick="cur=1;filter='all';view='plan';render()"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4Z"></path><path d="M6 15h4"></path></svg> Математика</button><button class="" onclick="cur=2;filter='all';view='plan';render()"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect><path d="M8 20.5h8M12 16.5v4"></path></svg> Информатика</button><button class="" onclick="cur=3;filter='all';view='plan';render()"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2Z"></path></svg> Физика</button></div><div id="subj"><div class="card"><h2 style="font-size:20px">Сегодня — чт, 24.12.2026</h2></div><div class="card"><h3 style="margin-top:0">До экзаменов</h3><div class="exams"><div class="exam" style="border-left:4px solid #cf7a95"><div><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg> Русский язык</b><div class="exd">04.06.2027</div></div><div class="exl">через 161 дн.</div></div><div class="exam" style="border-left:4px solid #b48ac0"><div><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4Z"></path><path d="M6 15h4"></path></svg> Математика</b><div class="exd">07.06.2027</div></div><div class="exl">через 164 дн.</div></div><div class="exam" style="border-left:4px solid #93b3a4"><div><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"></rect><path d="M8 20.5h8M12 16.5v4"></path></svg> Информатика</b><div class="exd">18.06.2027</div></div><div class="exl">через 175 дн.</div></div><div class="exam" style="border-left:4px solid #cfa96b"><div><b><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2Z"></path></svg> Физика</b><div class="exd">10.06.2027</div></div><div class="exl">через 167 дн.</div></div></div></div><div class="card"><h3 style="margin-top:0">Занятия на сегодня</h3><div class="dgroup"><div class="dtitle" style="color:#cf7a95"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path><path d="m15 5 4 4"></path></svg> Русский язык</div><div class="lesson done"><button class="cb on" onclick="toggleIn(0,1)">✓</button><span class="badge" style="background:#0a84ff22;color:#0a84ff">Нарешка</span><span class="theme">Орфография: суффиксы</span><span class="hours">план 2 ч</span><a class="link" target="_blank" href="https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c">↗</a></div><div class="journal"><span>По плану: <b>2 ч</b></span><label class="jlab">Позанимался, ч: <input type="number" step="0.25" min="0" inputmode="decimal" class="jin ok" value="2" onchange="setLog('24.12.2026','ru',this.value)"></label></div></div><div class="dgroup"><div class="dtitle" style="color:#b48ac0"><svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18L3 4Z"></path><path d="M6 15h4"></path></svg> Математика</div><div class="lesson done"><button class="cb on" onclick="toggleIn(1,0)">✓</button><span class="badge" style="background:#5e5ce622;color:#5e5ce6">Теория</span><span class="theme">№14 Стереометрия: теория, параллельность и перпендикулярность</span><span class="hours">план 2.5 ч</span><a class="link" target="_blank" href="https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/08fd17c8-93fe-4da8-ba06-9bdcf37d877b">↗</a></div><div class="journal"><span>По плану: <b>2.5 ч</b></span><label class="jlab">Позанимался, ч: <input type="number" step="0.25" min="0" inputmode="decimal" class="jin ok" value="2.5" onchange="setLog('24.12.2026','ma',this.value)"></label></div></div><div class="total">По плану: 4.5 ч · Позанимался: 4.5 ч · день закрыт</div></div></div></div>
-<button class="fab" onclick="openPanel()">✎ Редактор плана</button>
-<div class="panel" id="panel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:17px">Редактор плана</b><button class="pbtn" onclick="closePanel()">✕ Готово</button></div>
-<div class="ptabs" id="ptabs"></div><div id="pbody"></div></div>
+</style></head>
+<body>
+<div class="blobs"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="orns"></div>
+<div class="wrap">
+<header><h1>План подготовки к ЕГЭ</h1><div class="sub" id="subline"></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+</div>
 <script>
-const DEF={"subjects":[{"key":"ru","name":"Русский язык","icon":"ru","desc":"Орфография, пунктуация, грамматика, информационная обработка; 11 сочинений и 5 полных пробников с разборами.","lessons":[{"theme":"№1–3: работа с текстом — пропущенное слово, лексический анализ, стиль","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/ec1f1bf0-c2e9-4e99-86c4-67a211c7593b","hours":2,"done":true,"date":"23.12.2026"},{"theme":"Орфография: суффиксы","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"24.12.2026"},{"theme":"Орфография: слитно, раздельно, дефис","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"25.12.2026"},{"theme":"Орфография: окончания, чередования","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"28.12.2026"},{"theme":"Повтор орфографии вперемешку","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"18.01.2027"},{"theme":"Пунктуация: тире и двоеточие","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/596320d5-c52c-4f0b-a2fe-1a815acb7fcb","hours":2,"done":false,"date":"21.01.2027"},{"theme":"Пунктуация: запятая в простом предложении","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"22.01.2027"},{"theme":"Пунктуация: обособленные члены","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"26.01.2027"},{"theme":"Пунктуация: вводные слова и обращения","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"27.01.2027"},{"theme":"Пунктуация: сложные предложения","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"30.01.2027"},{"theme":"Повтор пунктуации вперемешку","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"01.02.2027"},{"theme":"Грамматика: причастный оборот, согласование","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/596320d5-c52c-4f0b-a2fe-1a815acb7fcb","hours":2,"done":false,"date":"04.02.2027"},{"theme":"Грамматика: видо-временная соотнесённость, связи подлежащего и сказуемого","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"05.02.2027"},{"theme":"Повтор грамматики: все нормы вперемешку","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"09.02.2027"},{"theme":"Речь: лексические нормы, орфоэпия","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/596320d5-c52c-4f0b-a2fe-1a815acb7fcb","hours":2,"done":false,"date":"10.02.2027"},{"theme":"Пунктуационный анализ и короткие задания","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"13.02.2027"},{"theme":"Информационная обработка: №1–2","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/ec1f1bf0-c2e9-4e99-86c4-67a211c7593b","hours":2,"done":false,"date":"15.02.2027"},{"theme":"№3: средства связи предложения","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/ec1f1bf0-c2e9-4e99-86c4-67a211c7593b","hours":2,"done":false,"date":"18.02.2027"},{"theme":"Стили речи и функциональные разновидности","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"19.02.2027"},{"theme":"Сочинение №1: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"23.02.2027"},{"theme":"Сочинение №2: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"24.02.2027"},{"theme":"Сочинение №3: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"27.02.2027"},{"theme":"Сочинение №4: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"01.03.2027"},{"theme":"Сочинение №5: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"04.03.2027"},{"theme":"Сочинение №6: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"05.03.2027"},{"theme":"Сочинение №7: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"09.03.2027"},{"theme":"Сочинение №8: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"10.03.2027"},{"theme":"Сочинение №9: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"13.03.2027"},{"theme":"Сочинение №10: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"15.03.2027"},{"theme":"Сочинение №11: практика по вебинару","block":"s","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/3da3ad13-2c13-4e00-8b73-f8419cd9627e","hours":2.0,"done":false,"date":"18.03.2027"},{"theme":"ПРОБНИК №1: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"19.03.2027"},{"theme":"Разбор пробника №1 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"23.03.2027"},{"theme":"ПРОБНИК №2: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"24.03.2027"},{"theme":"Разбор пробника №2 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"27.03.2027"},{"theme":"ПРОБНИК №3: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"29.03.2027"},{"theme":"Разбор пробника №3 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"01.04.2027"},{"theme":"ПРОБНИК №4: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"02.04.2027"},{"theme":"Разбор пробника №4 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"03.04.2027"},{"theme":"ПРОБНИК №5: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"07.04.2027"},{"theme":"Разбор пробника №5 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"08.04.2027"},{"theme":"Буфер: долги и слабые темы","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"10.04.2027"},{"theme":"Буфер: долги и слабые темы","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"12.04.2027"},{"theme":"Финальный повтор всего плана","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/bcfbd9d3-e28d-46ea-98bf-ce477cf90f0c","hours":2,"done":false,"date":"15.04.2027"}],"scores":{"p1":29,"p2":21},"note":"Проверьте лимиты первичных баллов по демоверсии 2027 — значения редактируются."},{"key":"ma","name":"Математика","icon":"ma","desc":"Профильная математика: упор на №19, №18, №17 и №14; №13, №15, №16 компактно. 5 полных пробников с разборами.","lessons":[{"theme":"№14 Стереометрия: теория, параллельность и перпендикулярность","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/08fd17c8-93fe-4da8-ba06-9bdcf37d877b","hours":2.5,"done":false,"date":"24.12.2026"},{"theme":"№14 Стереометрия: теория, сечения и объёмы","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/08fd17c8-93fe-4da8-ba06-9bdcf37d877b","hours":2.5,"done":false,"date":"25.12.2026"},{"theme":"№14 Стереометрия: метод координат","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/08fd17c8-93fe-4da8-ba06-9bdcf37d877b","hours":2.5,"done":false,"date":"28.12.2026"},{"theme":"№14 Стереометрия: повтор и нарешка","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/08fd17c8-93fe-4da8-ba06-9bdcf37d877b","hours":2.5,"done":false,"date":"18.01.2027"},{"theme":"№19 Теория чисел: делимость и остатки","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"19.01.2027"},{"theme":"№19: нок и нод, системы счисления","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"22.01.2027"},{"theme":"№19: прогрессии и уравнения в целых числах","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"23.01.2027"},{"theme":"№19: задачи с оценкой и перебором","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"27.01.2027"},{"theme":"№19: усложнённые варианты","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"28.01.2027"},{"theme":"№19: повтор и нарешка","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/02157eaa-2f66-4067-af2c-c9f5f322a29e","hours":2.5,"done":false,"date":"01.02.2027"},{"theme":"№18 Параметр: графический метод","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"02.02.2027"},{"theme":"№18: аналитический метод, модуль","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"05.02.2027"},{"theme":"№18: параметры в окружности и прямых","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"06.02.2027"},{"theme":"№18: симметрия и перебор условий","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"10.02.2027"},{"theme":"№18: усложнённые варианты","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"11.02.2027"},{"theme":"№18: повтор и нарешка","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/a89f28a6-586e-4221-8a4c-b67e12fbab2a","hours":2.5,"done":false,"date":"15.02.2027"},{"theme":"№17 Планиметрия: треугольники и подобие","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"16.02.2027"},{"theme":"№17: окружности и вписанные углы","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"19.02.2027"},{"theme":"№17: четырёхугольники и площади","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"20.02.2027"},{"theme":"№17: комбинации фигур","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"24.02.2027"},{"theme":"№17: усложнённые варианты","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"25.02.2027"},{"theme":"№17: повтор и нарешка","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/f76b53d8-7d76-49b2-9eb2-3a174eb83d58","hours":2.5,"done":false,"date":"01.03.2027"},{"theme":"№13 Тригонометрия: круг и преобразования","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/1c0ce5e6-fb68-43d7-943f-25999fc00a47","hours":2.5,"done":false,"date":"02.03.2027"},{"theme":"№13: отбор корней","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/1c0ce5e6-fb68-43d7-943f-25999fc00a47","hours":2.5,"done":false,"date":"05.03.2027"},{"theme":"№13: закрепление и повтор","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/1c0ce5e6-fb68-43d7-943f-25999fc00a47","hours":2.5,"done":false,"date":"06.03.2027"},{"theme":"№15 Неравенства: метод интервалов","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/c40e9941-8b94-4199-8415-e99317317799","hours":2.5,"done":false,"date":"10.03.2027"},{"theme":"№15: логарифмы и показатели","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/c40e9941-8b94-4199-8415-e99317317799","hours":2.5,"done":false,"date":"11.03.2027"},{"theme":"№15: закрепление","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/c40e9941-8b94-4199-8415-e99317317799","hours":2.5,"done":false,"date":"15.03.2027"},{"theme":"№16 Экономика: вклады и кредиты","block":"t","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/36e38cb0-1f9d-4727-ab5b-881ebac8b722","hours":2.5,"done":false,"date":"16.03.2027"},{"theme":"№16: дифференцированные платежи","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/36e38cb0-1f9d-4727-ab5b-881ebac8b722","hours":2.5,"done":false,"date":"20.03.2027"},{"theme":"№16: аннуитетные платежи","block":"n","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/36e38cb0-1f9d-4727-ab5b-881ebac8b722","hours":2.5,"done":false,"date":"25.03.2027"},{"theme":"№16: закрепление и нарешка","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/36e38cb0-1f9d-4727-ab5b-881ebac8b722","hours":2.5,"done":false,"date":"30.03.2027"},{"theme":"ПРОБНИК №1: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"03.04.2027"},{"theme":"Разбор пробника №1 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"06.04.2027"},{"theme":"ПРОБНИК №2: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"08.04.2027"},{"theme":"Разбор пробника №2 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"12.04.2027"},{"theme":"ПРОБНИК №3: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"13.04.2027"},{"theme":"Разбор пробника №3 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"16.04.2027"},{"theme":"ПРОБНИК №4: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"17.04.2027"},{"theme":"Разбор пробника №4 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"20.04.2027"},{"theme":"ПРОБНИК №5: полный вариант на время","block":"p","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":3.0,"done":false,"date":"21.04.2027"},{"theme":"Разбор пробника №5 и работа над ошибками","block":"r","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/7c42fc9c-d0d7-4e65-ab57-4a75e32b82dc","hours":2.0,"done":false,"date":"22.04.2027"},{"theme":"Буфер: долги и слабые номера","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/fa8c5f0a-2e9b-4fc6-bae9-30438589ede8","hours":2.5,"done":false,"date":"24.04.2027"},{"theme":"Буфер: долги и слабые номера","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/fa8c5f0a-2e9b-4fc6-bae9-30438589ede8","hours":2.5,"done":false,"date":"26.04.2027"},{"theme":"Финальный повтор всех номеров","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/fa8c5f0a-2e9b-4fc6-bae9-30438589ede8","hours":2.5,"done":false,"date":"27.04.2027"},{"theme":"Повтор второй части перед экзаменом","block":"b","url":"https://bobr.video/channel/5b76d159-ad22-4c65-853a-7741b2e52b66/fa8c5f0a-2e9b-4fc6-bae9-30438589ede8","hours":2.5,"done":false,"date":"30.04.2027"}],"scores":{"p1":12,"p2":20},"note":""},{"key":"inf","name":"Информатика","icon":"inf","desc":"План из твоей таблицы: первые 8 занятий уже выполнены, дальше Python, «Большая нарешка» БУ по заданиям и 7 контрольных пробников.","lessons":[{"theme":"Этап 1. Старт: Демоверсия ФИПИ целиком, честно, без подглядываний — точка А","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":true,"date":"04.12.2026"},{"theme":"Этап 1. Старт: Разбор демоверсии, выписать непонятные номера","block":"r","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":true,"date":"07.12.2026"},{"theme":"Этап 1. Python: Python занятие 1: переменные","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"09.12.2026"},{"theme":"Этап 1. Python: Python занятие 2: условия (если пойдёт бодро — начать занятие 3)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"12.12.2026"},{"theme":"Этап 1. Python: Python занятие 3: цикл while","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"14.12.2026"},{"theme":"Этап 1. Python: Python занятие 4: цикл for","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"16.12.2026"},{"theme":"Этап 1. Python: Python занятие 5: вложенные циклы + повтор циклов вперемешку","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"19.12.2026"},{"theme":"Этап 1. Python: Python занятие 6: переборные алгоритмы","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":true,"date":"21.12.2026"},{"theme":"Этап 1. Python: Python занятие 7: списки","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":false,"date":"19.01.2027"},{"theme":"Этап 1. Python: Python занятие 8: строки","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":false,"date":"20.01.2027"},{"theme":"Этап 1. Python: Python занятие 9: генераторы списков (обязателен для №17 и 24)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/f4aaf902-a148-42eb-8833-ca59a253a3b8","hours":2.5,"done":false,"date":"23.01.2027"},{"theme":"Этап 1. Python: Задания 5 и 6: исполнитель и Черепаха","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"25.01.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 7: кодирование информации","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"28.01.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 7: закрепление","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"29.01.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 11: объём информации","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"02.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 8: комбинаторика (программно)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"03.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 8: решение руками (быстрее кода на экзамене)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"06.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 14: ручное решение (системы счисления)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"08.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 14: программное решение на Python","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"11.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 1: графы","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"12.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 2: таблицы истинности","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"16.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 4 (коды Фано) + задание 10 (поиск в документе)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"17.02.2027"},{"theme":"Этап 2. Инфо-задачи: Задание 12 (машина Тьюринга) + нарешка №1, 2, 4","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"20.02.2027"},{"theme":"Этап 2. Инфо-задачи: Пробник по «ручным» номерам 1–14 + разбор","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"22.02.2027"},{"theme":"Этап 3. Excel и логика: Задание 9: электронные таблицы (формулы, фильтры)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"25.02.2027"},{"theme":"Этап 3. Excel и логика: Задание 9: закрепление","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"26.02.2027"},{"theme":"Этап 3. Excel и логика: Задание 18: электронные таблицы (динамика)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"02.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 18: закрепление + нарешка №9/№18","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"03.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 22: параллельные процессы","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"06.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 3 (базы данных) + нарешка №3, 9, 18, 22","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"08.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 13: IP-адреса, ручное решение","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"11.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 13: программное решение (модуль ipaddress)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"12.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 10: IP-маски и протоколы + нарешка №10, 13","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"16.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 15: алгебра логики — часть 1","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"17.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 15: часть 2","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"20.03.2027"},{"theme":"Этап 3. Excel и логика: Задание 15: закрепление (включая Python-перебор) + мини-пробник 1–15","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"22.03.2027"},{"theme":"Этап 3. Буфер: Буфер: долги и слабые номера из списка ошибок","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"25.03.2027"},{"theme":"Этап 3. Буфер: Буфер: долги и слабые номера","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"26.03.2027"},{"theme":"Этап 3. Буфер: Контрольный блок по всему «ручному» кластеру","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"30.03.2027"},{"theme":"Этап 4. Программирование: Задание 16: рекурсия","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"31.03.2027"},{"theme":"Этап 4. Программирование: Задание 16: ручной способ","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"05.04.2027"},{"theme":"Этап 4. Программирование: Задание 23: динамическое программирование","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"09.04.2027"},{"theme":"Этап 4. Программирование: Задание 23: закрепление до автоматизма","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"14.04.2027"},{"theme":"Этап 4. Программирование: Задания 19–21: теория игр","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"16.04.2027"},{"theme":"Этап 4. Программирование: Задания 19–21: закрепление, шаблон перебора на Python","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"19.04.2027"},{"theme":"Этап 4. Программирование: Задание 24: базовые задачи (проход по строке)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"22.04.2027"},{"theme":"Этап 4. Программирование: Задание 24: сложные типы","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"23.04.2027"},{"theme":"Этап 4. Контроль: ПЕРВЫЙ ПОЛНЫЙ ПРОБНИК на время (3 ч 55 мин) — написать результат Алисе","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"26.04.2027"},{"theme":"Этап 4. Программирование: Разбор пробника + задание 25","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"27.04.2027"},{"theme":"Этап 4. Программирование: Задание 17: обработка файлов, шаблон наизусть","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"28.04.2027"},{"theme":"Этап 4. Программирование: Задание 17: закрепление + нарешка всех прог-номеров","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"30.04.2027"},{"theme":"Этап 5. Финиш: Задание 26: базовая модель (перебора на 60+ достаточно)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"04.05.2027"},{"theme":"Этап 5. Финиш: Задание 26: закрепление","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"05.05.2027"},{"theme":"Этап 5. Финиш: Задание 27: решение «в лоб» (частичное решение тоже даёт балл)","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"07.05.2027"},{"theme":"Этап 5. Контроль: Полный пробник на время","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"08.05.2027"},{"theme":"Этап 5. Контроль: Разбор: прорешать все ошибки заново с нуля","block":"r","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"11.05.2027"},{"theme":"Этап 5. Контроль: Нарешка двух самых слабых номеров из списка ошибок","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"13.05.2027"},{"theme":"Этап 5. Контроль: Полный пробник на время","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"14.05.2027"},{"theme":"Этап 5. Контроль: Разбор + повторение шаблонов кода (17, 24, 25, 27)","block":"r","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"15.05.2027"},{"theme":"Этап 5. Контроль: Полный пробник на время","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"18.05.2027"},{"theme":"Этап 5. Контроль: Разбор, повторение слабых тем","block":"r","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"19.05.2027"},{"theme":"Этап 5. Финиш: Перерешивание старых ошибочных задач","block":"n","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/3e89abe0-c6be-477d-b4e8-1d4e112b06bd","hours":2.5,"done":false,"date":"20.05.2027"},{"theme":"Этап 5. Финиш: ФИНАЛЬНЫЙ ПРОБНИК, чистый, на время","block":"p","url":"https://bobr.video/channel/2b6c4ff5-9bc3-4eb9-9f63-9e617e42aee7/a86d597d-3531-46a1-a116-2f4a324d20b0","hours":2.5,"done":false,"date":"22.05.2027"}],"scores":{"p1":29,"p2":0},"note":""},{"key":"ph","name":"Физика","icon":"ph","desc":"Виталич: много нарешивания первой части №1–20 по блокам «Решаем все прототипы», вторая часть №21–26 с полным оформлением и 12 пробников — варианты №4–15 из сборника (№1–3 уже решены).","lessons":[{"theme":"Диагностика: смешанная нарешка №1–20, где пробелы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"29.12.2026"},{"theme":"Диагностика: вторая часть №21–26 с полным оформлением","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"20.01.2027"},{"theme":"Механика: кинематика, баллистика, движение по окружности","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/d959629c-6544-4360-9a67-de8e354fee7e","hours":2.5,"done":false,"date":"21.01.2027"},{"theme":"Механика: динамика, силы, наклонная плоскость","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/d959629c-6544-4360-9a67-de8e354fee7e","hours":2.5,"done":false,"date":"25.01.2027"},{"theme":"Нарешка №1–3: кинематика и баллистика, все прототипы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"26.01.2027"},{"theme":"Механика: импульс, законы сохранения, работа и энергия","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/d959629c-6544-4360-9a67-de8e354fee7e","hours":2.5,"done":false,"date":"29.01.2027"},{"theme":"Нарешка №4–5: динамика и законы сохранения","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"30.01.2027"},{"theme":"Механика: статика и гидростатика","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/d959629c-6544-4360-9a67-de8e354fee7e","hours":2.5,"done":false,"date":"03.02.2027"},{"theme":"Механика: колебания и волны","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/d959629c-6544-4360-9a67-de8e354fee7e","hours":2.5,"done":false,"date":"04.02.2027"},{"theme":"Нарешка №6: статика, гидростатика, колебания","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"08.02.2027"},{"theme":"Нарешка: все прототипы по графикам механики","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"09.02.2027"},{"theme":"Повтор №1–6: смешанная механика вперемешку","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"12.02.2027"},{"theme":"МКТ: газовые законы и термодинамика, теория","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/a17e5a27-4e41-4a98-90d1-a2da13b77693","hours":2.5,"done":false,"date":"13.02.2027"},{"theme":"Нарешка №7–8: МКТ и газовые законы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"17.02.2027"},{"theme":"Нарешка №9–10: термодинамика и циклы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"18.02.2027"},{"theme":"Повтор №7–10: МКТ вперемешку","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"22.02.2027"},{"theme":"Электродинамика: электростатика","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/aa8cc6b3-6f5a-49f7-b68d-633e080eba7c","hours":2.5,"done":false,"date":"23.02.2027"},{"theme":"Электродинамика: постоянный ток","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/aa8cc6b3-6f5a-49f7-b68d-633e080eba7c","hours":2.5,"done":false,"date":"26.02.2027"},{"theme":"Нарешка №11–12: электростатика и ток","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"27.02.2027"},{"theme":"Электродинамика: магнетизм и колебательный контур","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/aa8cc6b3-6f5a-49f7-b68d-633e080eba7c","hours":2.5,"done":false,"date":"03.03.2027"},{"theme":"Нарешка №13–15: магнетизм и контур","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"04.03.2027"},{"theme":"Повтор №11–15: электродинамика вперемешку","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"08.03.2027"},{"theme":"Оптика: геометрическая и волновая, теория","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/f97f0355-80e5-4599-9916-f99f13500d02","hours":2.5,"done":false,"date":"09.03.2027"},{"theme":"Нарешка №13–15: оптика, все прототипы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/f97f0355-80e5-4599-9916-f99f13500d02","hours":2.5,"done":false,"date":"12.03.2027"},{"theme":"Квантовая физика: теория","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/9ad316d9-a401-4346-94a2-12a03e43e96c","hours":2.5,"done":false,"date":"13.03.2027"},{"theme":"Нарешка №16–17: квантовая физика","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/9ad316d9-a401-4346-94a2-12a03e43e96c","hours":2.5,"done":false,"date":"17.03.2027"},{"theme":"№18: вся теория по утверждениям (все разделы)","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"18.03.2027"},{"theme":"№18: нарешка всех прототипов утверждений","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"22.03.2027"},{"theme":"№19–20: измерения и опыты, нарешка","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"23.03.2027"},{"theme":"Повтор первой части: механика + МКТ","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"26.03.2027"},{"theme":"Повтор первой части: электродинамика + оптика + кванты","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/bd283176-b645-460b-8751-b8c99297472c","hours":2.5,"done":false,"date":"27.03.2027"},{"theme":"Оформление №21: как решать качественные задачи","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/b329921f-478d-4ce5-b25d-18d732071c6e","hours":2.5,"done":false,"date":"31.03.2027"},{"theme":"Оформление №22–23: расчётные задачи","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/b329921f-478d-4ce5-b25d-18d732071c6e","hours":2.5,"done":false,"date":"01.04.2027"},{"theme":"Оформление №24: МКТ и термодинамика","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/b329921f-478d-4ce5-b25d-18d732071c6e","hours":2.5,"done":false,"date":"05.04.2027"},{"theme":"Оформление №25: электродинамика, строим всё","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/b329921f-478d-4ce5-b25d-18d732071c6e","hours":2.5,"done":false,"date":"06.04.2027"},{"theme":"Оформление №26 + обоснование законов","block":"t","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/b329921f-478d-4ce5-b25d-18d732071c6e","hours":2.5,"done":false,"date":"09.04.2027"},{"theme":"№21: качественные МКТ и термодинамика","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"10.04.2027"},{"theme":"№21: качественные оптика и кванты","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"14.04.2027"},{"theme":"№22: механика расчётная","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"15.04.2027"},{"theme":"№23: электродинамика расчётная","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"19.04.2027"},{"theme":"№24: МКТ и термодинамика расчётная","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"20.04.2027"},{"theme":"№25: электродинамика расчётная","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"23.04.2027"},{"theme":"№26: механика с обоснованием, разборы","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"24.04.2027"},{"theme":"№26: нарешка с полным оформлением","block":"n","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96/855fe573-a058-4506-b2fc-0f96544e5a51","hours":2.5,"done":false,"date":"28.04.2027"},{"theme":"ПРОБНИК: вариант №4 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"29.04.2027"},{"theme":"Разбор варианта №4: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"04.05.2027"},{"theme":"ПРОБНИК: вариант №5 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"06.05.2027"},{"theme":"Разбор варианта №5: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"07.05.2027"},{"theme":"ПРОБНИК: вариант №6 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"12.05.2027"},{"theme":"Разбор варианта №6: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"13.05.2027"},{"theme":"ПРОБНИК: вариант №7 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"17.05.2027"},{"theme":"Разбор варианта №7: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"18.05.2027"},{"theme":"ПРОБНИК: вариант №8 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"21.05.2027"},{"theme":"Разбор варианта №8: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"22.05.2027"},{"theme":"ПРОБНИК: вариант №9 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"24.05.2027"},{"theme":"Разбор варианта №9: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"25.05.2027"},{"theme":"ПРОБНИК: вариант №10 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"26.05.2027"},{"theme":"Разбор варианта №10: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"27.05.2027"},{"theme":"ПРОБНИК: вариант №11 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"28.05.2027"},{"theme":"Разбор варианта №11: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"29.05.2027"},{"theme":"ПРОБНИК: вариант №12 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"31.05.2027"},{"theme":"Разбор варианта №12: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"01.06.2027"},{"theme":"ПРОБНИК: вариант №13 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"02.06.2027"},{"theme":"Разбор варианта №13: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"03.06.2027"},{"theme":"ПРОБНИК: вариант №14 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"04.06.2027"},{"theme":"Разбор варианта №14: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"05.06.2027"},{"theme":"ПРОБНИК: вариант №15 из сборника Виталича, на время","block":"p","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":3.0,"done":false,"date":"07.06.2027"},{"theme":"Разбор варианта №15: смотреть после написания","block":"r","url":"https://3.shkolkovo.online/sbornik-vitalicha","hours":2.0,"done":false,"date":"08.06.2027"},{"theme":"Финал: перерешать все свои ошибки по списку","block":"b","url":"https://bobr.video/channel/00325b36-dde9-433a-af47-9e0b73dc7e96","hours":2.5,"done":false,"date":"09.06.2027"}],"scores":{"p1":28,"p2":17},"note":""}],"holidays":["30.12.2026-16.01.2027","01.05.2027-03.05.2027","09.05.2027-10.05.2027"]};
-const BL={'t':['Теория','#5e5ce6'],'n':['Нарешка','#0a84ff'],'p':['Пробник','#ff9f0a'],'r':['Разбор','#30d158'],'s':['Сочинение','#ff375f'],'b':['Повтор','#98989d'],'h':['Каникулы','#48484a']};
-const SCOL={ru:'#cf7a95',ma:'#b48ac0',inf:'#93b3a4',ph:'#cfa96b'}
-function ICO(k){const S={ru:'<path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',ma:'<path d="M3 20h18L3 4Z"/><path d="M6 15h4"/>',inf:'<rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',ph:'<path d="M13 2 4.5 13.5h6L9 22l8.5-11.5h-6L13 2Z"/>'};return '<svg class="ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(S[k]||'')+'</svg>'};
-const WD=['вс','пн','вт','ср','чт','пт','сб'];
-let plan,cur=0,view='today',filter='all',ptab='lessons';let LOG={};try{LOG=JSON.parse(localStorage.getItem('ege_log_v1'))||{}}catch(e){}
-try{plan=JSON.parse(localStorage.getItem('ege_plan_v5'))}catch(e){plan=null}
-if(!plan||!plan.subjects||plan.subjects.length!==4){plan=JSON.parse(JSON.stringify(DEF));try{const old=JSON.parse(localStorage.getItem('ege_plan_v4'));if(old&&old.subjects){old.subjects.forEach(o=>{const n=plan.subjects.find(s=>s.key===o.key);if(n){const cnt={},seen={};o.lessons.forEach(l=>{if(l.done)cnt[l.date]=(cnt[l.date]||0)+1});n.lessons.forEach(l=>{const c=seen[l.date]||0;if(c<(cnt[l.date]||0)){l.done=true;seen[l.date]=c+1}})}});localStorage.removeItem('ege_plan_v4')}}catch(e){}}
-try{if(plan&&plan.subjects){let ch=false;plan.subjects.forEach(s=>{if(s.key==='ru')s.lessons.forEach(l=>{if(l.hours==2.5){l.hours=2;ch=true}})});if(ch)save()}}catch(e){}
-function save(){try{localStorage.setItem('ege_plan_v5',JSON.stringify(plan))}catch(e){}}
-function esc(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function S(){return plan.subjects[cur]}
-function doneN(s){return s.lessons.filter(l=>l.done).length}
-function renderSeg(){const el=document.getElementById('seg');el.innerHTML='<button class="'+(view==='today'?'on':'')+'" onclick="view=\'today\';render()">Сегодня</button>'+plan.subjects.map((s,i)=>`<button class="${view!=='today'&&i===cur?'on':''}" onclick="cur=${i};filter='all';view='plan';render()">${ICO(s.key)} ${esc(s.name)}</button>`).join('')}
-function render(){renderSeg();if(view==='today'){document.getElementById('subj').innerHTML=todayView();save();return}
- const s=S();
- const dn=doneN(s),pct=Math.round(dn/s.lessons.length*100);
- let h=`<div class="card"><div class="shead"><h2>${ICO(s.key)} ${esc(s.name)}</h2></div><div class="range">${esc(s.range||'')}</div><p style="font-size:13px;color:#c7c7cc;margin-top:8px">${esc(s.desc)}</p>`;
- if(s.note)h+=`<div class="note">ℹ️ ${esc(s.note)}</div>`;
- h+=`<div class="bar"><i style="width:${pct}%"></i></div><div class="stat"><b>${dn}</b> из <b>${s.lessons.length}</b> занятий · ${pct}% · осталось ${(s.lessons.length-dn)}</div>`;
- h+=`<div class="views">${[['plan','План'],['cal','Календарь'],['sc','Баллы']].map(v=>`<button class="${view===v[0]?'on':''}" onclick="view='${v[0]}';render()">${v[1]}</button>`).join('')}</div>`;
- if(view==='plan')h+=planView(s);
- if(view==='cal')h+=calView();
- if(view==='sc')h+=scView(s);
- h+='</div>';document.getElementById('subj').innerHTML=h;save()}
-function fmtD(d){return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()}
-function inHol(d){if(!plan.holidays)return false;return plan.holidays.some(h=>{const p=h.split('-');return d>=parse(p[0])&&d<=parse(p[1])})}
-function saveLog(){try{localStorage.setItem('ege_log_v1',JSON.stringify(LOG))}catch(e){}}
-function getLog(d,k){const v=LOG[d]&&LOG[d][k];return v===undefined?'':v}
-function setLog(d,k,v){LOG[d]=LOG[d]||{};LOG[d][k]=v===''?'':(+v||0);saveLog();render()}
-function toggleIn(si,li){cur=si;S().lessons[li].done=!S().lessons[li].done;save();render()}
-const EXAM={ru:'04.06.2027',ma:'07.06.2027',ph:'10.06.2027',inf:'18.06.2027'};
-function nextLesson(dstr){let best=null;plan.subjects.forEach(s=>s.lessons.forEach(l=>{if(l.date&&l.date>dstr&&l.block!=='h'&&(!best||l.date<best.d))best={d:l.date,t:l.theme,s}}));return best}
-function todayView(){
- const now=new Date(),dstr=fmtD(now);
- let h=`<div class="card"><h2 style="font-size:20px">Сегодня — ${WD[now.getDay()]}, ${dstr}</h2></div>`;
- h+=`<div class="card"><h3 style="margin-top:0">До экзаменов</h3><div class="exams">${plan.subjects.map(s=>{
-  const diff=Math.round((parse(EXAM[s.key])-now)/864e5);
-  const lab=diff>1?'через '+diff+' дн.':diff===1?'завтра':diff===0?'сегодня!':'сдан';
-  return `<div class="exam" style="border-left:4px solid ${SCOL[s.key]}"><div><b>${ICO(s.key)} ${esc(s.name)}</b><div class="exd">${EXAM[s.key]}</div></div><div class="exl">${lab}</div></div>`}).join('')}</div></div>`;
- const items=[];plan.subjects.forEach((s,si)=>s.lessons.forEach((l,li)=>{if(l.date===dstr)items.push({s,si,li})}));
- if(inHol(parse(dstr))){
-  const nx=nextLesson(dstr);
-  h+=`<div class="hol">Каникулы — занятий нет${nx?`<div class="note">Следующее занятие: ${nx.d} — ${esc(nx.t)} (${nx.s.name})</div>`:''}</div>`;
- } else if(!items.length){
-  const nx=nextLesson(dstr);
-  h+=`<div class="hol soft">Сегодня занятий нет${nx?`<div class="note">Следующее занятие: ${nx.d} — ${esc(nx.t)} (${nx.s.name})</div>`:''}</div>`;
+const BANK = {"1": [{"q": "Прочитайте текст: «Книги переживают своих авторов. Написанное слово способно прожить века: рукописи копировали, идеи расходились по странам, и каждая эпоха находила в старых текстах ответы на свои вопросы.» Укажите предложение, которое верно передаёт главную мысль текста.", "o": ["Рукописи со временем теряют ценность.", "Каждая эпоха переписывает старые книги заново.", "Книги продолжают жить и отвечать на вопросы новых эпох.", "Идеи распространяются только через копирование рукописей."], "a": "3", "e": "Главная мысль — в финале: каждая эпоха находит в старых текстах ответы на свои вопросы, то есть книги продолжают жить."}, {"q": "Прочитайте текст: «Река не сдаётся: она находит обход камню, разливается по лугам, но всегда стремится к морю. Так и человек, идущий к цели, умеет гибко менять путь, не меняя цели.» Укажите предложение, которое верно передаёт главную мысль текста.", "o": ["Человек должен менять свои цели.", "Река всегда побеждает камень.", "Идущий к цели человек гибко меняет путь, не меняя цели.", "Море так же недостижимо, как и цель."], "a": "3", "e": "Текст прямо сравнивает реку с человеком: цель неизменна, меняется только путь."}, {"q": "Прочитайте текст: «Тишина — это не пустота. В тишине слышно, как растёт день: шаги соседа, дыхание дома, шум листвы. Тот, кто умеет слушать тишину, никогда не бывает одинок.» Укажите предложение, которое верно передаёт главную мысль текста.", "o": ["Тишина — это отсутствие звуков.", "Умеющий слушать тишину никогда не бывает одинок.", "Соседи создают шум даже в тишине.", "Тишина заставляет скучать."], "a": "2", "e": "Ключевая мысль — в последнем предложении: умеющий слушать тишину не одинок."}], "2": [{"q": "Прочитайте текст: «Наука начинается с вопроса, а не с ответа. Пока учёный уверен во всём на сто процентов, он не ищет, а охраняет уже найденное. Настоящее исследование рождается там, где уверенность сталкивается с сомнением.» Укажите цифры, под которыми стоят верные утверждения: 1) Наука начинается с поиска ответа на вопрос. 2) Полная уверенность мешает исследованию. 3) Настоящее исследование рождается из столкновения уверенности и сомнения. 4) Учёный охраняет найденное, потому что боится нового. 5) В науке вопросы приходят раньше ответов.", "a": "235", "e": "1 — противоречит тексту (наука начинается с вопроса, а не с ответа); 4 — о страхе учёного не говорится; верны 2, 3 и 5."}, {"q": "Прочитайте текст: «Дом — это не стены, а привычки: место, где утром пахнет кофе, где кот занимает тёплый угол и где случайные звуки превращаются в узнаваемые. Уезжая, мы понимаем, что увезти можно только привычки — стены остаются.» Укажите цифры, под которыми стоят верные утверждения: 1) Дом определяется не стенами, а привычками. 2) Кот занимает тёплый угол. 3) Привычки можно увезти с собой. 4) Стены следуют за человеком в дорогу. 5) В доме по утрам пахнет кофе.", "a": "1235", "e": "Верны 1, 2, 3, 5 — всё прямо сказано в тексте; 4 противоречит финалу: стены остаются."}], "3": [{"q": "Прочитайте текст: «Большие цели пугают не своим размером, а числом шагов. Разбейте путь на дни — и страх уйдёт: завтрашнее дело всегда посильно, какими бы ни были итоги года.» Укажите предложение, которое верно передаёт главную информацию текста.", "o": ["Большие цели недостижимы.", "Число шагов не имеет значения.", "Завтрашнее дело важнее итогов года.", "Страх перед большой целью уходит, если делить путь на посильные шаги."], "a": "4", "e": "Главная мысль — во втором предложении: разбиение пути на шаги снимает страх."}, {"q": "Прочитайте текст: «Человек, который вежлив с незнакомыми и груб со своими, вежлив лишь на показ: настоящая вежливость проверяется теми, перед кем не надо стараться.» Укажите предложение, которое верно передаёт главную информацию текста.", "o": ["Вежливость с незнакомыми бесполезна.", "Настоящая вежливость проверяется теми, перед кем не надо стараться.", "Грубость с близкими простительна.", "Быть вежливым на показ несложно."], "a": "2", "e": "Главная мысль — во втором предложении: вежливость проверяется на близких."}], "4": [{"q": "Укажите варианты ответов, в которых верно выделена буква, обозначающая ударный гласный звук. 1) звОнит 2) щАвель 3) тОрты 4) дОговор 5) включИт", "a": "235", "e": "Нормы: звонИт, щАвель, тОрты, договОр, включИт. Верно выделена буква в 2, 3, 5."}, {"q": "Укажите варианты ответов, в которых верно выделена буква, обозначающая ударный гласный звук. 1) каталОг 2) нОвостей 3) жалюзИ 4) шАрфЫ 5) срЕдства", "a": "135", "e": "Нормы: каталОг, новостЕй, жалюзИ, шАрфы, срЕдства. Верно — 1, 3, 5."}, {"q": "Укажите варианты ответов, в которых верно выделена буква, обозначающая ударный гласный звук. 1) крАсит 2) диспансЕр 3) зАнятый 4) дОсуг 5) тУфлЯ", "a": "123", "e": "Нормы: крАсит, диспансЕр, зАнятый, досУг, тУфля. Верно — 1, 2, 3."}, {"q": "Укажите варианты ответов, в которых верно выделена буква, обозначающая ударный гласный звук. 1) облЕгчить 2) включЁнный 3) зАсветло 4) вОвремя 5) сирОты", "a": "234", "e": "Нормы: облегчИть, включЁнный, зАсветло, вОвремя, сирОты. Верно — 2, 3, 4."}], "5": [{"q": "В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово. 1) Судебное заседание прошло через два дня после утверждения ОБВИНИТЕЛЬНОГО заключения. 2) Большой залив на юге мог ПРЕДОСТАВИТЬ убежище кораблям. 3) Облака пыли врывались в ворота ЦАРСКОГО двора. 4) В XIX веке наука отошла от ЦЕЛОСТНОГО взгляда на мир. 5) Любая технология — это инструмент для ГАРАНТИЙНОГО получения результата.", "a": "гарантированного", "e": "Ошибочно «гарантийного»: гарантийный — о документах и обязательствах (гарантийный талон), гарантированный — обеспеченный, надёжный (гарантированный результат). «Предоставить убежище» — верно, «обвинительного заключения», «царского двора», «целостного взгляда» — тоже верные формы."}, {"q": "В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово. 1) Это был ЭФФЕКТНЫЙ план: он дал реальный результат. 2) Ежемесячный АБОНЕМЕНТ на журнал стоил недорого. 3) Министр дал ДИПЛОМАТИЧНЫЙ ответ на резкий вопрос. 4) Врач проявил ГУМАННОЕ отношение к больным. 5) ФАКТИЧЕСКИЙ материал подтвердил гипотезу.", "a": "эффективного", "e": "Ошибочно «эффектного»: эффективный — дающий результат, эффектный — производящий впечатление. Остальные употребления верны."}, {"q": "В одном из приведённых ниже предложений НЕВЕРНО употреблено выделенное слово. Исправьте лексическую ошибку, подобрав к выделенному слову пароним. Запишите подобранное слово. 1) На заводе открылся СТЕКЛЯННЫЙ цех. 2) КОМАНДИРОВАННЫЙ не явился на встречу. 3) Между странами сложились ДРУЖЕСТВЕННЫЕ связи. 4) У неё АРТИСТИЧЕСКИЙ характер? нет — артистичный характер. 5) Оставьте свои ФАМИЛЬНЫЕ документы? нет — фамильные драгоценности.", "a": "стекольного", "e": "Ошибочно «стеклянного цеха»: стеклянный — сделанный из стекла, стекольный — относящийся к производству стекла. «Командированный не явился», «дружественные связи» — верно."}], "6": [{"q": "Отредактируйте предложение: «Она играет большое значение в его жизни.»<br>Замените неверно употреблённое слово.", "a": ["имеет"], "e": "«Играть значение» — лексическая ошибка; правильно: «иметь значение» (или «играть роль»)."}, {"q": "Отредактируйте предложение: «Между нашими странами сложились дружеские связи.»<br>Замените неверно употреблённое слово.", "a": ["дружественные"], "e": "Паронимы: дружеский — о людях, дружественный — о государствах, народах, связях."}, {"q": "Отредактируйте предложение: «Командировочный не явился на встречу.»<br>Замените неверно употреблённое слово.", "a": ["командированный"], "e": "Командировочный — удостоверение (или что-либо, связанное с командировкой); командированный — человек."}, {"q": "Отредактируйте предложение: «На заводе открылся стеклянный цех.»<br>Замените неверно употреблённое слово.", "a": ["стекольный"], "e": "Паронимы: стеклянный — сделанный из стекла; стекольный — относящийся к производству стекла."}, {"q": "Отредактируйте предложение: исправьте лексическую ошибку, исключив лишнее слово. Выпишите это слово. Учёный впервые познакомился с этой проблемой в прошлом году.", "a": "впервые", "e": "«Впервые познакомился» — плеоназм: познакомиться можно только один раз. Лишнее слово — «впервые»."}], "7": [{"q": "Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово. Выпишите это слово. Спортсмен выиграл победу в финале турнира.", "a": "одержал", "e": "Сочетание «выиграть победу» нарушает лексическую норму; правильно — «одержать победу»."}, {"q": "Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово. Выпишите это слово. Он приложил большие старания к этой работе.", "a": "усилия", "e": "Правильно — «приложить усилия»; слово «старания» не сочетается с глаголом «приложить» (допустимы оба: «усилие» и «усилия»)."}, {"q": "Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово. Выпишите это слово. После анализа данных он получил вывод.", "a": "сделал", "e": "Вывод не «получают», а делают: правильное сочетание — «сделал вывод»."}, {"q": "Отредактируйте предложение: исправьте лексическую ошибку, заменив неверно употреблённое слово. Выпишите это слово. Врач приписал мне новые лекарства.", "a": "назначил", "e": "«Приписать» — записать на чей-то счёт; лекарства назначают: правильно — «назначил»."}], "8": [{"q": "Укажите ошибку и запишите её в правильной форме. 1) лягте 2) пятистами 3) до полутораста 4) полоскающим 5) белеющим", "a": "полощущим", "e": "Причастие от «полоскать» — «полощущий» (полоскать → полощет). Формы «лягте», «пятистами», «до полутораста» — верные."}, {"q": "Укажите ошибку и запишите её в правильной форме. 1) ляг 2) едьте 3) пишите 4) отправляйтесь 5) мойте", "a": "поезжай", "e": "Побудительная форма от «ехать» — «поезжай» (или «поезжайте»); формы «едьте» нет."}, {"q": "Укажите ошибку и запишите её в правильной форме. 1) больше семисот 2) около двухсот 3) пятидесятью 4) тремястами 5) шестистами", "a": "пятьюдесятью", "e": "Верно: пятьюдесятью. Остальные формы числительных верные."}, {"q": "Укажите ошибку и запишите её в правильной форме. 1) звонче 2) вкуснее 3) более лучший 4) нежнее 5) хуже", "a": "лучше", "e": "Нельзя соединять две степени сравнения; верно — «лучше» (или «более хороший»)."}], "9": [{"q": "Установите соответствие между грамматическими ошибками и предложениями, в которых они допущены: к каждой позиции первого столбца подберите соответствующую позицию из второго столбца.<br>ГРАММАТИЧЕСКИЕ ОШИБКИ<br>А) неправильное употребление падежной формы существительного с предлогом<br>Б) нарушение связи подлежащего и сказуемого<br>В) ошибка в построении предложения с несогласованным приложением<br>Г) неправильное построение предложения с деепричастным оборотом<br>Д) ошибка в построении предложения с однородными членами<br>ПРЕДЛОЖЕНИЯ<br>1) Сразу по приезде в губернский город он установил деловые связи с чиновниками.<br>2) Возвращаясь в родные места, мне вспомнились детские впечатления.<br>3) По окончании курса студенты получили дипломы.<br>4) Заведующий библиотеки сразу приступил к исполнению своих обязанностей.<br>5) Слова, по мнению Платона, лишены исторического развития и являются результатом «постановления законодателей».<br>6) Все, кто хочет участвовать в олимпиаде, должен записаться заранее.<br>7) Турнир по шахматам состоялся в город Сочи.<br>8) Он мечтал и добивался успеха.", "a": "46728", "e": "А→4: правильно «заведующий библиотекой»; Б→6: подлежащее «все» требует «должны» — множественное число; В→7: правильно «в городе Сочи»; Г→2: деепричастный оборот не может относиться к безличному предложению; Д→8: «мечтал О успехе, добивался УСПЕХА» — разное управление."}, {"q": "Установите соответствие между грамматическими ошибками и предложениями, в которых они допущены: к каждой позиции первого столбца подберите соответствующую позицию из второго столбца.<br>ГРАММАТИЧЕСКИЕ ОШИБКИ<br>А) нарушение построения предложения с причастным оборотом<br>Б) неправильное употребление падежной формы существительного с предлогом<br>В) нарушение видовременной соотнесённости глагольных форм<br>Г) ошибка в построении предложения с косвенной речью<br>Д) неправильное построение предложения с деепричастным оборотом<br>ПРЕДЛОЖЕНИЯ<br>1) Одним из событий, произошедшим в этом году, стала выставка живописи.<br>2) Согласно постановления комиссии работы продолжались.<br>3) Проводя опрос, социологи разговаривали с жителями района.<br>4) Он поднял голову и улыбается.<br>5) Около полутораста книг он прочитал за год.<br>6) Учитель сказал, что я дам вам дополнительное задание.<br>7) В городе Сочи прошёл концерт.<br>8) Открыв окно, сквозняк разнёс бумаги по столу.", "a": "12468", "e": "А→1: правильно «произошедших» (согласование с «событий»); Б→2: правильно «согласно постановлению»; В→4: «поднял» и «улыбается» — разные времена; Г→6: косвенная речь — «сказал, что О даст»; Д→8: деепричастный оборот не может относиться к подлежащему «сквозняк»."}], "10": [{"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) пр..морский, пр..вкусный, пр..школьный, пр..сесть, пр..забавный<br>2) пр..мудрый, пр..красный, пр..взойти, пр..градить, пр..следовать<br>3) об..езд, под..езд, с..езд, об..ём, пред..явить<br>4) в..ётся, в..ехать, об..ятие, под..ём, в..юнок<br>5) без..дейный, под..грать, пред..дущий, об..скать, раз..грать", "a": "235", "e": "2) все — ПРЕ (высокая степень или «пере-»); 3) все — Ъ перед Е, Ё, Ю, Я; 5) все — Ы после приставок на согласный. В 1 и 4 буквы разные."}, {"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) пр..сесть, пр..читать, пр..гнать, пр..землиться, пр..школьный<br>2) пр..восходить, пр..клонный, пр..градить, пр..следовать, пр..пятствие<br>3) сверх..нтересный, без..мянный, трёх..атомный, об..ехать, раз..ярённый<br>4) об..езженный, под..ячий, с..емка, раз..ярённый, от..езд<br>5) без..скусный, сверх..зысканный, пред..юльный, в..едливый, ад..ютант", "a": "124", "e": "1) все — ПРИ; 2) все — ПРЕ; 4) все — Ъ. В 3 и 5 написания разные: безЫмянный (Ы), но сверхИзысканный (И); предЪюльный (Ъ) и вЪедливый (Ъ), но безЫскусный (Ы)."}, {"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) пр..следовать, пр..ступить закон, пр..вратить, пр..сечь, пр..граждать<br>2) пр..глушить, пр..вязать, пр..коснуться, пр..сесть, пр..держать<br>3) в..южный, об..езд, с..ёмка, под..ём, в..юнок<br>4) меж..гровой, без..нтересный, сверх..нтересный, пред..дущий, об..грать<br>5) с..езд, об..ятие, ад..ютант, об..явление, в..едливый", "a": "125", "e": "1) все — ПРЕ (в значении «пере-» или высокой степени); 2) все — ПРИ; 5) все — Ъ. В 3 — Ь и Ъ смешаны, в 4 — Ы и И."}], "11": [{"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) пр..градить, пр..красный, пр..следовать, пр..взойти, пр..образование<br>2) пр..бывать в город, пр..градить, об..яснить, под..езд, пр..школьный<br>3) пр..школьный, пр..ехать, пр..ятный, пр..сесть, пр..ют<br>4) пр..красный, пр..ложить, пр..бить, пр..школьный, пр..взойти<br>5) без..нициативный, обыграть, под..езд, пр..мудрый, разыграть", "a": ["13", "1,3", "31"], "e": "1) ПРЕ- (высокая степень, «пере-») — Е; 3) ПРИ- — И. В рядах 2, 4, 5 разные написания."}, {"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) пр..школьный, пр..ехать, пр..ятный, пр..сесть, пр..ют<br>2) без..нициативный, обыграть, под..езд, пр..мудрый, разыграть<br>3) об..езд, обыграть, пр..градить, пр..мудрый, пр..рвать<br>4) без..нициативный, обыграть, под..езд, пр..мудрый, разыграть<br>5) без..нициативный, сверх..нтересный, меж..нститутский, контр..гра, трёх..гольный", "a": ["15", "1,5", "51"], "e": "1) ПРИ- — И; 5) после русских приставок на согласную пишем И (инициативный → безинициативный), а после «об-», «под-» — Ъ. В рядах 2, 3, 4 разные написания."}, {"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) без..нициативный, сверх..нтересный, меж..нститутский, контр..гра, трёх..гольный<br>2) пр..рвать, пр..следовать, с..грать, сверх..нтересный, об..езд<br>3) пр..школьный, об..яснить, пр..следовать, обыграть, разыграть<br>4) пр..мудрый, с..грать, пр..градить, об..езд, пр..рвать<br>5) обыграть, отыграть, разыграть, подыграть, с..грать", "a": ["15", "1,5", "51"], "e": "1) после приставок на согласную пишем И; 5) в приставках на З/С сохраняется Ы (обыграть). В рядах 2, 3, 4 разные написания."}, {"q": "Укажите варианты, в которых во всех словах одного ряда пропущена одна и та же буква.<br>1) об..яснить, под..езд, об..езд, об..ём, об..ект<br>2) пр..бывать в город, пр..градить, об..яснить, под..езд, пр..школьный<br>3) пр..градить, пр..красный, пр..следовать, пр..взойти, пр..образование<br>4) с..грать, пр..бывать в город, без..нициативный, об..езд, пр..рвать<br>5) без..нициативный, обыграть, под..езд, пр..мудрый, разыграть", "a": ["13", "1,3", "31"], "e": "1) после приставок на согласную и «об-/под-» пишем Ъ; 3) ПРЕ- — Е. В рядах 2, 4, 5 разные написания."}], "12": [{"q": "Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. 1) дремл..т, стел..тся 2) (они) дыш..т, (он) кле..т 3) маляр крас..т, он таратор..т 4) бор..щийся, стел..щийся 5) гоня..щийся, се..щийся", "a": "134", "e": "1) дремлет, стелется — Е (I спр.); 3) красит, тараторит — И (II спр.); 4) борющийся, стелющийся — ЮЩ. В рядах 2 (АТ и ИТ) и 5 (ЯЩ и ЮЩ) буквы разные."}, {"q": "Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. 1) (они) пол..т, (они) бор..тся 2) слыш..т, верт..т 3) увид..т, дыш..т 4) бре..тся, кле..т 5) держ..щийся, знач..щийся", "a": "125", "e": "1) полют, борются — ЮТ (I спр.); 2) слышат, вертят — АТ (II спр.); 5) держащийся, значащийся — ЯЩ. В рядах 3 (ЯТ и АТ) и 4 (ЕТ и ИТ) буквы разные."}, {"q": "Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. 1) бор..тся, кол..тся 2) дремл..т, трепл..т 3) невид..мый, непобед..мый 4) (он) завис..т, дремл..т 5) скач..щий, бре..щийся", "a": "123", "e": "1) борются, колются — ЮТ; 2) дремлет, треплет — ЕТ; 3) невидимый, непобедимый — ИМ (II спр.). В рядах 4 (ИТ и ЕТ) и 5 (УЩ и ЕЩ) буквы разные."}, {"q": "Укажите варианты ответов, в которых в обоих словах одного ряда пропущена одна и та же буква. 1) (он) гон..т, дыш..т 2) мел..щий, завис..щий 3) паш..тся, се..тся 4) движ..мый, вид..мый 5) посе..шь, закле..шь", "a": "34", "e": "3) пашется, сеется — ЕТ; 4) движимый, видимый — ИМ (II спр.). В рядах 1 (ИТ и АТ), 2 (ЮЩ и ЯЩ), 5 (ЕШЬ и ИШЬ) буквы разные."}], "13": [{"q": "Укажите варианты ответов, в которых НЕ с выделенным словом пишется РАЗДЕЛЬНО. 1) Пёс был вовсе (НЕ)ЗАНИМАТЕЛЬНЫЙ. 2) Дом казался (НЕ)ОБЫЧНЫМ, а особенным. 3) (НЕ)КОМУ больше было поручить дело. 4) Читатель ничего (НЕ)ПОНИМАЛ в музыке. 5) (НЕ)СМОТРЯ на усталость, он продолжал путь.", "a": "124", "e": "1) вовсе не — раздельно; 2) противопоставление с «а» — раздельно; 4) глагол — раздельно. 3) «некому» — слитно (отрицательное местоимение без предлога); 5) «несмотря на» — предлог, слитно."}, {"q": "Укажите варианты ответов, в которых НЕ с выделенным словом пишется СЛИТНО. 1) Ничто его (НЕ)УСТРАШИЛО. 2) Вариант был (НЕ)ХУДШИЙ из возможных. 3) Вино было (НЕ)ДОРОГОЕ, но приятное. 4) Книга осталась (НЕ)ПРОЧИТАННОЙ. 5) Река была (НЕ)ШИРОКА, но глубока.", "a": "235", "e": "2) «не худший» — слитно (нет противопоставления); 3) союз «но» без противопоставления антонимов — слитно; 5) краткое прилагательное — слитно. 1) глагол — раздельно; 4) краткое причастие — раздельно."}, {"q": "Укажите варианты ответов, в которых НЕ с выделенным словом пишется РАЗДЕЛЬНО. 1) Он поступил отнюдь (НЕ)ЖАДНО. 2) Это (НЕ)ПОБЕДА, а поражение. 3) Молодой человек был (НЕ)ГЛУП. 4) Дом (НЕ)ДОСТРОЕН. 5) Стало (НЕ)ЛЬЗЯ тянуть время.", "a": "124", "e": "1) отнюдь не — раздельно; 2) противопоставление — раздельно; 4) краткое причастие — раздельно. 3) краткое прилагательное без противопоставления — слитно; 5) «нельзя» — слитно."}, {"q": "Укажите варианты ответов, в которых НЕ с выделенным словом пишется СЛИТНО. 1) Он был (НЕ)РАЗУМНЫЙ, но добрый. 2) Руки его были (НЕ)МЫТЫ. 3) Хозяин был (НЕ)ДОВОЛЕН приездом гостей. 4) Рассказ (НЕ)ДОПИСАН автором. 5) Это был (НЕ)ЗНАКОМЫЙ мне человек.", "a": "135", "e": "1) союз «но» без противопоставления — слитно; 3) краткое прилагательное — слитно; 5) прилагательное, зависимое слово при нём не требует раздельного написания. 2 и 4 — краткие причастия, раздельно."}], "14": [{"q": "Укажите варианты ответов, в которых все выделенные слова пишутся ЧЕРЕЗ ДЕФИС. 1) (ПО)УТРУ туман поднялся (В)ВЕРХ. 2) (СВЕТЛО)ГОЛУБОЙ плафон, (РЫЖЕ)БРЫЙ щенок. 3) (ПО)СЕСТРЕНСКИ улыбнулся, (ТАНЦЕВАЛЬНО)ЛЕЧЕБНЫЙ класс. 4) (ИЗ)ДАВНА славился, (ТОЧЬ)В(ТОЧЬ) повторил. 5) (КИСЛО)СЛАДКИЙ чай, (ПО)ПТИЧЬИ щебетал.", "a": "235", "e": "2) светло-голубой (оттенок цвета), рыже-бурый; 3) по-сестрински (наречие на -ски), танцевально-лечебный (сочинительная связь, первая часть с суффиксом); 5) кисло-сладкий, по-птичьи. 1) поутру, вверх — слитно; 4) издавна — слитно."}, {"q": "Укажите варианты ответов, в которых все выделенные слова пишутся СЛИТНО. 1) (В)ДВОЁМ уйти, (В)ПЕРЁД идти. 2) (БЕЗ)УМОЛКУ бормотал, (ДО)ВЕРХУ насыпан. 3) (В)ПОЛГОЛОСА сказать, (В)МЕСТЕ жить. 4) (НА)ЛЕВО свернуть, (ПО)ТОМУ ЧТО устал. 5) (В)ТИХОМОЛКУ говорить, (ЗА)ДОЛГО подумать.", "a": "135", "e": "1) вдвоём, вперёд — слитно; 3) вполголоса, вместе — слитно; 5) втихомолку, задолго — слитно. 2) «без умолку» — раздельно; 4) «потому что» — раздельно."}, {"q": "Укажите варианты ответов, в которых все выделенные слова пишутся РАЗДЕЛЬНО. 1) (БЕЗ)ТЕБЯ не смогу, (В)ХОДЕ обсуждения. 2) (В)ТЕЧЕНИЕ часа, (В)ДАЛИ от моря. 3) (КАК)БУДТО сказка, (ПО)ТОМУ ЧТО устал. 4) (ВО)ВРЕМЯ каникул, (БЕЗ)РАЗБОРУ покупал. 5) (В)ЗАКЛЮЧЕНИЕ доклада, (НЕ)СМОТРЯ на усталость.", "a": "14", "e": "1) без тебя, в ходе — раздельно; 4) во время (предлог), без разбору — раздельно. 2) «вдали» — наречие, слитно; 3) «как будто», «потому что» — слитно; 5) «в заключение», «несмотря на» — слитно."}], "15": [{"q": "Укажите цифру(-ы), на месте которой(-ых) пишется НН. В комнате, обклее(1)ной новыми обоями, стояла деревя(2)ная кровать, письме(3)ный стол, кожа(4)ый сундук и оклее(5)ный резной костью ларчик.", "a": "1235", "e": "1) обклеенная — НН (приставка об-); 2) деревянная — НН (исключение); 3) письменный — НН; 5) оклеенный — НН (приставка). 4) «кожаный» — Н (суффикс -ан-)."}, {"q": "Укажите цифру(-ы), на месте которой(-ых) пишется одна буква Н. Утром был сваре(1)ный завтрак: жарен(2)ые яйца, копчё(3)ая колбаса и печё(4)ный хлеб были съеде(5)ны гостями.", "a": "2345", "e": "2, 3, 4, 5 — по одной Н: жареные, копчёная, печёный — отглагольные прилагательные без приставки; «съедены» — краткое причастие (всегда одна Н). 1) «сваренный» — НН (причастие от глагола совершенного вида), поэтому не входит."}, {"q": "Укажите цифру(-ы), на месте которой(-ых) пишется НН. Стекля(1)ный чайник, оловя(2)ная ложка, кожа(3)ый чехол, деревя(4)ный поднос и исписа(5)ная скатерть.", "a": "1245", "e": "1) стеклянный — НН (исключение); 2) оловянный — НН (исключение); 4) деревянный — НН (исключение); 5) исписанная — НН (приставка). 3) «кожаный» — Н."}, {"q": "Укажите цифру(-ы), на месте которой(-ых) пишется одна буква Н. Дом имел заброшенный вид: окна были заколоче(1)ны, дверь выкраше(2)на, крыльцо посы(3)пано песком, а на пороге лежали рассы(4)панные инструменты и слома(5)нная табуретка.", "a": "123", "e": "1, 2, 3 — краткие причастия, одна Н. 4) «рассыпанные» и 5) «сломанная» — полные причастия с приставкой и без — НН, поэтому не входят."}], "16": [{"q": "Укажите цифру, на месте которой в предложении должна стоять ОДНА запятая.<br>Ярко вспыхнувшая звезда (1) упала (2) в тёмную воду (3) и мгновение (4) светилась на её поверхности (5).", "a": "3", "e": "Однородные сказуемые «упала и светилась» соединены одиночным И — запятая на месте 3. Причастный оборот стоит перед определяемым словом и не обособляется."}, {"q": "Укажите цифру, на месте которой в предложении должна стоять ОДНА запятая.<br>Чайник закипел (1) и мать (2) разлила чай (3) по чашкам (4).", "a": "1", "e": "Сложносочинённое предложение: перед И между двумя грамматическими основами («чайник закипел» и «мать разлила») нужна запятая на месте 1."}, {"q": "Укажите цифру, на месте которой в предложении должна стоять ОДНА запятая.<br>Старик посмотрел на нас (1) усмехнулся (2) и молча ушёл (3) в дом (4).", "a": "2", "e": "Однородные сказуемые «посмотрел, усмехнулся и ушёл» соединены одиночным И — запятая только на месте 2, между первым и вторым."}, {"q": "Укажите цифру, на месте которой в предложении должна стоять ОДНА запятая.<br>Ветер стих (1) и лодки (2) наконец двинулись (3) к берегу (4).", "a": "1", "e": "Сложносочинённое предложение с основами «ветер стих» и «лодки двинулись»: запятая перед И на месте 1."}], "17": [{"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Дворец (1) обступённый старой стеной (2) возвышался над рекой (3) петляющей в лугах (4) и топкими лозами (5).", "a": "1234", "e": "Причастные обороты стоят после определяемых слов: «обступённый старой стеной» — запятые 1, 2; «петляющей в лугах» — запятые 3, 4."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Утомлённый долгой дорогой (1) путник уснул (2) прямо у костра (3) не дождавшись ужина (4).", "a": "134", "e": "Обособленное определение в начале («Утомлённый долгой дорогой») — запятая 1; деепричастный оборот в конце («не дождавшись ужина») — запятая 3."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Медведь (1) свалившийся с ели (2) поднялся на лапы (3) заревел (4) и полез обратно (5).", "a": "123", "e": "Причастный оборот после определяемого слова — запятые 1, 2; однородные сказуемые «поднялся, заревел и полез» — запятая 3 перед одиночным И."}], "18": [{"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Наверное (1) вы слышали (2) что завтра (3) в сущности (4) будет ветрено (5).", "a": "1234", "e": "Вводное «наверное» — 1; запятая перед союзом ЧТО — 2; вводное «в сущности» — 3, 4."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Офелия (1) не дожидаясь вызова (2) спрыгнула в кресло (3) и уставилась (4) на Каштанку.", "a": "12", "e": "Обращение «Офелия» в начале предложения — запятая 1; деепричастный оборот «не дожидаясь вызова» — запятая 2 (закрывающий знак; оборот начинается после обращения, отдельная запятая перед ним уже стоит на месте 1)."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Костёр догорал (1) и искры (2) поднимаясь (3) гасли (4) в ночном небе.", "a": "123", "e": "Сложносочинённое предложение — запятая 1; деепричастный оборот «поднимаясь» обособляется с двух сторон — запятые 2 и 3."}], "19": [{"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Мне хочется (1) чтобы вы знали (2) что я давно (3) хотел рассказать вам эту историю.", "a": "12", "e": "Однородные придаточные «чтобы вы знали» и «что я хотел рассказать» соединены без союза перед вторым — запятые 1 и 2."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Когда солнце село (1) над рекой зажглись огни (2) и стало видно (3) как темнеет вода.", "a": "123", "e": "Придаточное времени — запятая 1; однородные сказуемые «зажглись и стало видно» — запятая 2; придаточное «как темнеет вода» — запятая 3."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Я не знал (1) что за книга лежит на столе (2) и кто её принёс (3) так рано.", "a": "12", "e": "Придаточное изъяснительное открывается запятой 1; однородные придаточные «что…» и «кто…» — запятая 2. «Так рано» относится ко второму придаточному — запятая 3 не нужна."}], "20": [{"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Вечер наступил тихо (1) и я вышел на крыльцо (2) где сидел ещё днём (3) и слушал (4) как шумят деревья.", "a": "124", "e": "ССП перед И — 1; придаточное определительное с КОТОРЫЙ (где) — 2; придаточное изъяснительное с КАК — 4. Однородные сказуемые «сидел и слушал» внутри придаточного запятой не разделяются (одиночное И) — место 3 не нужно."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Он поднялся на холм (1) откуда была видна вся долина (2) и замер (3) не веря своим глазам.", "a": "123", "e": "Придаточное с ОТКУДА — 1 и 2; деепричастный оборот «не веря своим глазам» — 3."}, {"q": "Укажите цифры, на месте которых в предложении должны стоять запятые.<br>Дождь кончился (1) и мы двинулись в путь (2) хотя дорога ещё (3) не просохла (4).", "a": "12", "e": "ССП перед И — 1; придаточное уступки с ХОТЯ — 2. Места 3 и 4 — внутри простого предложения, там знаки не нужны."}], "21": [{"q": "Укажите предложения, в которых тире ставится в соответствии с ОДНИМ И ТЕМ ЖЕ правилом.<br>1) Глухарь — птица лесная. 2) Мечтай смело — и делай. 3) Рысь — хищник ночной. 4) Я шёл по аллее — вдруг послышался треск. 5) Я принялся размышлять — память моя не работала.", "a": "13", "e": "В 1 и 3 тире стоит между подлежащим и сказуемым, выраженными существительными. В 2 — БСП с союзом И при результате; в 4 — внезапная смена событий; в 5 — противопоставление."}, {"q": "Укажите предложения, в которых тире ставится в соответствии с ОДНИМ И ТЕМ ЖЕ правилом.<br>1) Мяч влетел в ворота — и трибуна завопила. 2) Комната — небольшая, но светлая. 3) Аист — птица осторожная. 4) Я взглянул на небо — тучи уходили к горизонту. 5) Спорить с ним — терять время.", "a": "23", "e": "В 2 и 3 тире между подлежащим и сказуемым (существительное — прилагательное; существительное — существительное). В 1 — БСП с И при быстрой смене событий; в 4 — следствие; в 5 — инфинитив и существительное."}, {"q": "Укажите предложения, в которых тире ставится в соответствии с ОДНИМ И ТЕМ ЖЕ правилом.<br>1) Ель — хвойное дерево. 2) Мели, Емеля — твоя неделя. 3) Первое сентября — день встреч. 4) Прилетели скворцы — и в саду стало шумно. 5) Я поднял глаза — солнце стояло высоко.", "a": "13", "e": "В 1 и 3 — подлежащее и сказуемое выражены существительными. В 2 — пословица (БСП); в 4 — БСП с И при следствии; в 5 — следствие без союза."}], "22": [{"q": "Установите соответствие между предложениями и средствами выразительности.<br>А) Глаза, как звёзды, сияли в темноте<br>Б) Его слова ударили в самое сердце<br>В) Ждал я тебя сто лет<br>Г) Ветер выл и стонал в трубах<br>Д) Он не лез за словом в карман<br>1) эпитет 2) сравнение 3) метафора 4) олицетворение 5) гипербола 6) фразеологизм 7) лексический повтор", "a": "23546", "e": "А — сравнение (как звёзды); Б — метафора («слова ударили»); В — гипербола («сто лет»); Г — олицетворение («выл и стонал»); Д — фразеологизм."}, {"q": "Установите соответствие между предложениями и средствами выразительности.<br>А) Светило ночное глядело на море<br>Б) Ледяной ветер хлестал в лицо<br>В) Тысячу раз просил я его не курить<br>Г) Речка петляла, как змея<br>Д) Он был мастер на все руки<br>1) эпитет 2) сравнение 3) метафора 4) олицетворение 5) гипербола 6) фразеологизм 7) лексический повтор", "a": "41526", "e": "А — олицетворение («глядело»); Б — эпитет («ледяной»); В — гипербола («тысячу раз»); Г — сравнение (как змея); Д — фразеологизм."}, {"q": "Установите соответствие между предложениями и средствами выразительности.<br>А) Соловей заливался в ночи<br>Б) Дождь шёл, шёл и не переставал<br>В) Он повесил нос и ушёл<br>Г) Хрустальные капли падали с крыш<br>Д) Огни города подмигивали путникам<br>1) эпитет 2) сравнение 3) метафора 4) олицетворение 5) гипербола 6) фразеологизм 7) лексический повтор", "a": "37614", "e": "А — метафора («заливался»); Б — лексический повтор («шёл, шёл»); В — фразеологизм; Г — эпитет («хрустальные»); Д — олицетворение («подмигивали»)."}], "textA": "Лес умел молчать. Он никогда не спорил с человеком, не просил внимания и не требовал благодарности: просто стоял и рос. Люди приходили к нему с рюкзаками и разговорами, разбивали палатки и оставляли мусор, а лес терпеливо сносил всё это. Может быть, оттого, что у него не было выбора, а может, оттого, что он был выше мелких обид. И всё же нельзя думать, что лесу всё равно: сухая ветка, брошенная в июльскую сушь, может загубить целый склон. Возвращаясь из похода, мы редко вспоминаем о нём — дела затягивают, экраны светятся, и лишь однажды, среди зимней суеты, сердце вспомнит прохладный шорох листвы. И тогда мы, сломя голову, рвёмся навстречу той тихой зелени.", "23": [{"q": "Прочитайте текст. Укажите варианты ответов, в которых НЕВЕРНО передано содержание текста.<br>1) Лес не отвечает человеку на его действия.<br>2) Лес безропотно переносит всё, что делают люди.<br>3) Автор считает, что лесу безразличны поступки человека.<br>4) Лес терпелив, потому что не имеет возможности поступить иначе.<br>5) Встреча с лесом пробуждает у человека желание вернуться к нему.", "a": "3", "e": "Неверно 3: автор прямо пишет «нельзя думать, что лесу всё равно». Остальные утверждения соответствуют тексту."}, {"q": "Прочитайте текст. Укажите варианты ответов, в которых НЕВЕРНО передано содержание текста.<br>1) Люди не всегда бережно относятся к лесу.<br>2) Автор утверждает, что лес никогда не прощает мусора.<br>3) Экраны и дела отвлекают человека от воспоминаний о лесе.<br>4) Воспоминание о шорохе листвы возвращается к человеку среди зимы.<br>5) Лес спорит с человеком и требует благодарности.", "a": "25", "e": "Неверно 2 (автор только предупреждает о последствиях мусора, но не говорит о «прощении») и 5 (лес не спорил и не требовал благодарности)."}], "24": [{"q": "Прочитайте текст. Укажите варианты ответов, которые являются ВЕРНЫМИ утверждениями по содержанию.<br>1) Автор убеждён, что лес обижается на людей.<br>2) По мнению автора, отношение леса к человеку не требует ответных действий.<br>3) Одна брошенная в сухое лето ветка может стать причиной беды для целого склона.<br>4) Современная жизнь мешает человеку вспоминать о природе.<br>5) Автор призывает никогда не ходить в лес.", "a": "234", "e": "Верны 2, 3 и 4 — они прямо следуют из текста. Утверждение 1 противоречит «выше мелких обид», 5 — выдумка."}, {"q": "Прочитайте текст. Укажите варианты ответов, которые являются ВЕРНЫМИ утверждениями по содержанию.<br>1) Лес требовал от людей благодарности.<br>2) Терпение леса автор связывает с отсутствием выбора.<br>3) Палатки и мусор упоминаются как пример неаккуратности туристов.<br>4) Автор сравнивает поведение леса с поведением спорщика.<br>5) Шорох листвы в воспоминании назван прохладным.", "a": "235", "e": "Верны 2, 3 и 5. 1 — противоречит тексту («не просил внимания и не требовал благодарности»), 4 — лес молчалив, а не спорил."}], "25": [{"q": "Из текста выпишите один фразеологизм.", "a": "сломя голову", "e": "«Сломя голову» — устойчивое сочетание со значением «очень быстро, стремительно»."}, {"q": "Из приведённого отрывка выпишите один фразеологизм.<br>«Он привык трудиться от зари до зари и никогда не откладывал дела в долгий ящик: всё, что намечал, делал сразу.»", "a": "в долгий ящик", "e": "«Откладывать в долгий ящик» — фразеологизм со значением «откладывать надолго, не спешить с решением»."}, {"q": "Из приведённого отрывка выпишите один фразеологизм.<br>«Соседи не рубили с плеча: сначала переговорят, а потом уже решают.»", "a": "с плеча", "e": "«Рубить с плеча» — фразеологизм со значением «действовать без раздумий, слишком поспешно»."}], "26": [{"q": "Каким средством связи связано второе предложение с первым?<br>«Лес умел молчать. Он никогда не спорил с человеком…»<br>1) союза 2) личного местоимения 3) частицы 4) наречия 5) формы слова", "a": "2", "e": "Предложение 2 начинается с личного местоимения «он», заменяющего «лес»."}, {"q": "Каким средством связи связано предложение 4 с предложением 3?<br>3) «Люди приходили к нему с рюкзаками…» 4) «Может быть, оттого, что у него не было выбора…»<br>1) союза 2) частицы 3) наречия 4) личного местоимения 5) указательного местоимения", "a": "3", "e": "Связь осуществляет наречие «оттого» (с указанием на причину, названную в предыдущем предложении)."}, {"q": "Каким средством связи связано последнее предложение с предыдущим?<br>«…сердце вспомнит прохладный шорох листвы. И тогда мы, сломя голову, рвёмся навстречу той тихой зелени.»<br>1) союза 2) местоимения 3) частицы 4) наречия 5) синонима", "a": "1", "e": "Связь осуществляет сочинительный союз И, присоединяющий предложение с результатом к предыдущему."}]};
+
+// ===== данные =====
+const SUB=[
+ {id:'ru',nm:'Русский язык',ic:'✍',exam:'29.05.2027',days:[2,4,6]},
+ {id:'ma',nm:'Математика',ic:'∑',exam:'26.05.2027',days:[1,3,5]},
+ {id:'in',nm:'Информатика',ic:'⌘',exam:'19.06.2027',days:[2,5]},
+ {id:'ph',nm:'Физика',ic:'⚛',exam:'04.06.2027',days:[3,6]}
+];
+const START=(function(){const d=new Date();d.setDate(d.getDate()-25);return d.toISOString().slice(0,10)})();
+const PHR=['День закрыт — физика подождёт.','Закрыл день — и свободен.','Отлично! Завтра продолжим.','План на день выполнен. Красиво.','Так держать — серия растёт.'];
+
+// ===== план =====
+function mkPlan(){
+ const pl=[];const st=new Date(START+'T00:00:00');
+ SUB.forEach(s=>{
+  const ex=new Date(s.exam.split('.').reverse().join('-')+'T00:00:00');
+  const d=new Date(st);
+  while(d<=ex){
+   if(s.days.includes(d.getDay())){
+    pl.push({d:d.toISOString().slice(0,10),s:s.id,hrs:s.id==='ru'?1.5:2});
+   }
+   d.setDate(d.getDate()+1);
+  }
+ });
+ return pl;
+}
+let PLAN=mkPlan();
+
+// ===== состояние =====
+let S;
+function load(){
+ try{S=JSON.parse(localStorage.getItem('pege4')||'{}')}catch(e){S={}}
+ S.marks=S.marks||{};S.hrs=S.hrs||{};S.rec=S.rec||{};S.tr=Object.assign({ok:0,str:0},S.tr);
+ S.ru=S.ru||{};
+}
+function save(){localStorage.setItem('pege4',JSON.stringify(S))}
+const todayISO=()=>new Date().toISOString().slice(0,10);
+
+// ===== помощники серии/пути =====
+function dayDone(iso,subId){
+ if(!iso) return false;
+ if(subId){
+  const ses=PLAN.filter(p=>p.d===iso&&p.s===subId);
+  if(!ses.length) return null;
+  return ses.every(p=>S.marks[iso+'|'+p.s])||(+ (S.hrs[iso+'|'+subId]||0)>=ses.reduce((a,p)=>a+p.hrs,0));
  }
- if(items.length){
-  h+=`<div class="card"><h3 style="margin-top:0">Занятия на сегодня</h3>`;
-  let totP=0,totF=0;
-  plan.subjects.forEach((s,si)=>{
-   const li=[];s.lessons.forEach((l,i)=>{if(l.date===dstr)li.push({l,i})});
-   if(!li.length)return;
-   const planned=li.reduce((t,x)=>t+(+x.l.hours||0),0);totP+=planned;
-   const fv=+getLog(dstr,s.key)||0;totF+=fv;
-   const cls=fv>=planned&&planned>0?'ok':(fv>0?'low':'');
-   h+=`<div class="dgroup"><div class="dtitle" style="color:${SCOL[s.key]}">${ICO(s.key)} ${esc(s.name)}</div>`;
-   li.forEach(x=>{const b=BL[x.l.block]||['—','#666'];
-    h+=`<div class="lesson ${x.l.done?'done':''}"><button class="cb ${x.l.done?'on':''}" onclick="toggleIn(${si},${x.i})">${x.l.done?'✓':''}</button><span class="badge" style="background:${b[1]}22;color:${b[1]}">${b[0]}</span><span class="theme">${esc(x.l.theme)}</span><span class="hours">план ${x.l.hours} ч</span>${x.l.url?`<a class="link" target="_blank" href="${x.l.url}">↗</a>`:'<span class="nolink">·</span>'}</div>`});
-   h+=`<div class="journal"><span>По плану: <b>${planned} ч</b></span><label class="jlab">Позанимался, ч: <input type="number" step="0.25" min="0" inputmode="decimal" class="jin ${cls}" value="${getLog(dstr,s.key)}" onchange="setLog('${dstr}','${s.key}',this.value)"></label></div></div>`;
-  });
-  h+=`<div class="total">По плану: ${totP} ч · Позанимался: ${totF} ч${totF>=totP&&totP>0?' · день закрыт':''}</div></div>`;
+ const ses=PLAN.filter(p=>p.d===iso);
+ if(!ses.length) return true; // день без плана не рвёт серию
+ return ses.every(p=>S.marks[iso+'|'+p.s])||ses.every(p=>+(S.hrs[iso+'|'+p.s]||0)>=p.hrs);
+}
+function streak(){
+ let n=0;const d=new Date(todayISO()+'T00:00:00');const t0=todayISO();
+ while(true){
+  const iso=d.toISOString().slice(0,10);
+  const r=dayDone(iso);
+  if(r===null){d.setDate(d.getDate()-1);continue}
+  if(r===false){ if(iso===t0){d.setDate(d.getDate()-1);continue} break }
+  n++;d.setDate(d.getDate()-1);
  }
-  return h;
+ return n;
+}
+function pathFor(subId){
+ const ex=new Date(SUB.find(s=>s.id===subId).exam.split('.').reverse().join('-')+'T00:00:00');
+ const t=new Date(todayISO()+'T00:00:00');
+ const tot=PLAN.filter(p=>p.s===subId&&new Date(p.d+'T00:00:00')<=ex).length;
+ const done=PLAN.filter(p=>p.s===subId&&new Date(p.d+'T00:00:00')<=t&&dayDone(p.d,subId)===true).length;
+ return {done,tot};
+}
+function weakSub(){
+ const t=new Date(todayISO()+'T00:00:00');let worst=null,wv=101;
+ SUB.forEach(s=>{
+  const ses=PLAN.filter(p=>p.s===s.id&&new Date(p.d+'T00:00:00')<t);
+  if(!ses.length) return;
+  const ok=ses.filter(p=>dayDone(p.d,s.id)===true).length;
+  const pct=ok/ses.length*100;
+  if(pct<wv){wv=pct;worst=s.id}
+ });
+ return {id:worst,pct:wv===101?null:Math.round(wv)};
+}
+function daysTo(exam){
+ const ex=new Date(exam.split('.').reverse().join('-')+'T00:00:00');
+ const t=new Date(todayISO()+'T00:00:00');
+ return Math.round((ex-t)/86400000);
+}
+const daysWord=n=>{n=Math.abs(n)%100;const d=n%10;
+ if(n>10&&n<20)return 'дней';if(d>1&&d<5)return 'дня';if(d===1)return 'день';return 'дней'};
+
+// ===== навигация =====
+let NAV='today',SUBVIEW={};
+function setNav(v){NAV=v;render()}
+function setSub(id,v){SUBVIEW[id]=v;render()}
+
+function render(){
+ const nav=document.getElementById('nav');
+ nav.innerHTML='';
+ const mk=(v,lbl)=>{const b=document.createElement('button');b.className='nbtn'+(NAV===v?' on':'');
+  b.textContent=lbl;b.onclick=()=>setNav(v);nav.appendChild(b)};
+ mk('today','Сегодня');
+ SUB.forEach(s=>mk(s.id,s.nm));
+ if(NAV==='today') renderToday(); else renderSubject(NAV);
+ const dh=daysTo(SUB[0].exam);
+ const ex=SUB.map(s=>s.exam).sort();
+ document.getElementById('subline').textContent='Экзамены: '+SUB.map(s=>s.nm.split(' ')[0]+' — '+s.exam).join(' · ');
+ // нагрев: за 14 дней до ближайшего экзамена акценты теплеют
+ const near=Math.min(...SUB.map(s=>daysTo(s.exam)));
+ const r=document.documentElement.style;
+ if(near<=14){r.setProperty('--acc','#c2645c');r.setProperty('--acc2','#b25750')}
+ else{r.removeProperty('--acc');r.removeProperty('--acc2')}
 }
 
+// ===== Сегодня =====
+function renderToday(){
+ const m=document.getElementById('main');
+ const iso=todayISO();
+ const ses=PLAN.filter(p=>p.d===iso);
+ const d=new Date(iso+'T00:00:00');
+ const mon=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()];
+ const wds=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'][d.getDay()];
+ let h='<div class="card"><h3>Сегодня · '+mon+' '+(d.getDate()-1+1)+', '+wds+'</h3>';
+ if(!ses.length) h+='<div style="color:var(--tx2)">Плановых занятий на сегодня нет — свободный день.</div>';
+ else{
+  ses.forEach(p=>{
+   const s=SUB.find(x=>x.id===p.s);
+   const ck=S.marks[iso+'|'+p.s]?'checked':'';
+   const hv=S.hrs[iso+'|'+p.s]||'';
+   h+='<div class="planline"><span class="ic">'+s.ic+'</span><span class="nm">'+s.nm+'</span>'+
+    '<input type="checkbox" id="ck_'+p.s+'" '+ck+' onchange="markDone(\''+p.s+'\')">'+
+    '<input class="hrsin" id="hr_'+p.s+'" type="number" step="0.5" min="0" placeholder="ч" value="'+hv+'" onchange="markHrs(\''+p.s+'\')">'+
+    '<span class="hrs">план '+p.hrs+' ч</span></div>';
+  });
+ }
+ h+='</div>';
+ // Форма
+ const st=streak();const wk=weakSub();
+ if(st>(S.rec.streak||0)){S.rec.streak=st;save()}
+ const wname=wk.id?SUB.find(s=>s.id===wk.id).nm:'—';
+ h+='<div class="card"><h3>Форма</h3><div class="bigrow">'+
+  '<div class="bigcell"><div class="lab">Серия</div><div class="bignum">'+st+'</div>'+
+  '<div style="color:var(--tx2);font-size:12px">рекорд: '+(S.rec.streak||0)+'</div></div>'+
+  '<div class="bigcell"><div class="lab">Слабое место</div><div class="bignum" style="font-size:22px">'+
+  '<span class="weaklink" onclick="setNav(\''+(wk.id||'today')+'\')">'+wname+'</span></div>'+
+  '<div style="color:var(--tx2);font-size:12px">'+(wk.pct!==null?('закрыто '+wk.pct+'% дней'):'нет данных')+'</div></div></div>';
+ // закрытие дня
+ if(ses.length&&dayDone(iso)){
+  const ph=PHR[(d.getDate())%PHR.length];
+  h+='<div class="done-phrase" id="doneph">'+ph+'</div>';
+ }
+ h+='</div>';
+ // До экзаменов
+ h+='<div class="card"><h3>До экзаменов</h3>';
+ SUB.forEach(s=>{
+  const dt=daysTo(s.exam);const p=pathFor(s.id);
+  const pct=p.tot?Math.round(p.done/p.tot*100):0;
+  const dtx=dt<0?'позади':('через '+dt+' '+daysWord(dt));
+  h+='<div class="itm"><div class="bar"></div><span class="ic">'+s.ic+'</span><span class="nm">'+s.nm+'</span>'+
+   '<div class="dt">дата: '+s.exam+' · '+dtx+'</div>'+
+   '<div class="pt">путь: '+p.done+' из '+p.tot+' · '+pct+'%</div>'+
+   '<div class="pbar"><i style="width:'+pct+'%"></i></div></div>';
+ });
+ h+='</div>';
+ m.innerHTML=h;
+}
+function markDone(sub){
+ const iso=todayISO();
+ if(document.getElementById('ck_'+sub).checked)S.marks[iso+'|'+sub]=1;else delete S.marks[iso+'|'+sub];
+ save();renderToday();
+}
+function markHrs(sub){
+ const iso=todayISO();
+ const v=document.getElementById('hr_'+sub).value;
+ if(v===''||+v<=0)delete S.hrs[iso+'|'+sub];else S.hrs[iso+'|'+sub]=v;
+ save();renderToday();
+}
 
-function planView(s){
- const counts={};s.lessons.forEach(l=>counts[l.block]=(counts[l.block]||0)+1);
- const chips=[['all','Все']].concat(Object.keys(BL).filter(b=>counts[b]).map(b=>[b,BL[b][0]]));
- let h=`<div class="chips">${chips.map(c=>`<button class="${filter===c[0]?'on':''}" onclick="filter='${c[0]}';render()">${c[1]}${c[0]==='all'?'':' · '+s.lessons.filter(l=>l.block===c[0]&&!l.done).length}</button>`).join('')}</div>`;
- h+=s.lessons.map((l,i)=>{if(filter!=='all'&&l.block!==filter)return'';
-  const b=BL[l.block]||['—','#666'];
-  return `<div class="lesson ${l.done?'done':''}"><div class="cb ${l.done?'on':''}" onclick="toggle(${i})">${l.done?'✓':''}</div><div class="date">${esc(l.date||'—')}</div><span class="badge" style="background:${b[1]}33;color:${b[1]}">${b[0]}</span><div class="theme">${esc(l.theme)}</div>${l.url?`<a class="link" href="${esc(l.url)}" target="_blank" title="Материал">↗</a>`:'<span class="nolink" title="Ссылку можно добавить в редакторе">·</span>'}<div class="hours">${l.hours||''} ч</div></div>`}).join('');
- return h}
-function parse(d){const[a,b,c]=d.split('.').map(Number);return new Date(c,b-1,a)}
-function calView(){
- const map={};plan.subjects.forEach(s=>s.lessons.forEach(l=>{if(!l.date)return;(map[l.date]=map[l.date]||[]).push({s,theme:l.theme,hr:l.hours||(s.key==='ru'?2:2.5),done:l.done})}));
- const keys=Object.keys(map).sort((a,b)=>parse(a)-parse(b));
- return keys.map(d=>{const items=map[d],dt=parse(d),past=dt<new Date();
-  return `<div class="day ${past?'past':''}"><div class="dhead"><b>${d}</b><span>${WD[dt.getDay()]}</span><span style="margin-left:auto">итого ${items.reduce((a,i)=>a+i.hr,0)} ч</span></div>`+items.map(i=>`<div class="item"><span class="dot" style="background:${SCOL[i.s.key]}"></span><span class="t" style="${i.done?'text-decoration:line-through':''}"><b style="color:${SCOL[i.s.key]}">${i.s.name}:</b> ${esc(i.theme)}</span><span class="hr">${i.hr} ч</span></div>`).join('')+'</div>'}).join('')}
-function scView(s){const sc=s.scores||{p1:0,p2:0};
- return `<div class="tbl" style="display:table"><table class="tbl"><tr><td>Часть 1</td><td><input id="sp1" type="number" value="${sc.p1}" onchange="setSc(this.value,'p1')"></td><td>первичных</td></tr><tr><td>Часть 2</td><td><input id="sp2" type="number" value="${sc.p2}" onchange="setSc(this.value,'p2')"></td><td>первичных</td></tr><tr><td class="total">Итого</td><td class="total" id="stot">${(+sc.p1||0)+(+sc.p2||0)}</td><td>из <b>${s.maxp1+s.maxp2}</b></td></tr></table></div><div class="note">Записывай первичные баллы каждого пробника здесь; сумма считается сама и сохраняется. Лимиты: часть 1 — ${s.maxp1}, часть 2 — ${s.maxp2}.</div>`}
-function setSc(v,k){S().scores=S().scores||{};S().scores[k]=+v||0;const t=(+S().scores.p1||0)+(+S().scores.p2||0);const el=document.getElementById('stot');if(el)el.textContent=t;save()}
-function toggle(i){S().lessons[i].done=!S().lessons[i].done;render()}
-function openPanel(){document.getElementById('panel').classList.add('open');renderPanel()}
-function closePanel(){document.getElementById('panel').classList.remove('open');render()}
-function renderPanel(){const el=document.getElementById('ptabs');el.innerHTML=[['lessons','Занятия'],['set','Настройки'],['exp','Экспорт / импорт']].map(t=>`<button class="${ptab===t[0]?'on':''}" onclick="ptab='${t[0]}';renderPanel()">${t[1]}</button>`).join('');
- const s=S();let h='';
- if(ptab==='lessons'){
-  h=`<p style="font-size:12px;color:#98989d;margin-bottom:10px">${ICO(s.key)} ${esc(s.name)} — правки применяются сразу и сохраняются в браузере.</p>`;
-  h+=s.lessons.map((l,i)=>`<div class="erow"><input value="${esc(l.date||'')}" placeholder="дд.мм.гггг" onchange="editL(${i},'date',this.value)"><input class="themeI" value="${esc(l.theme)}" onchange="editL(${i},'theme',this.value)"><select onchange="editL(${i},'block',this.value)">${Object.keys(BL).map(b=>`<option value="${b}" ${l.block===b?'selected':''}>${BL[b][0]}</option>`).join('')}</select><input value="${esc(l.url||'')}" placeholder="ссылка на материал" onchange="editL(${i},'url',this.value)"><div class="mv"><button onclick="move(${i},-1)">↑</button><button onclick="move(${i},1)">↓</button><button onclick="delL(${i})">✕</button></div></div>`).join('');
-  h+=`<div style="margin-top:12px"><button class="pbtn main" onclick="addL()">+ Добавить занятие</button><button class="pbtn" onclick="addH()">+ Каникулы</button></div>`}
- if(ptab==='set'){
-  h=`<h3>Название</h3><input class="setin" value="${esc(s.name)}" onchange="S().name=this.value;save()">
-  <h3>Описание</h3><input class="setin" value="${esc(s.desc)}" onchange="S().desc=this.value;save()">
-  <h3>Диапазон</h3><input class="setin" value="${esc(s.range||'')}" onchange="S().range=this.value;save()">
-  <h3>Лимиты первичных баллов</h3><div style="display:flex;gap:10px"><span>часть 1 <input value="${s.maxp1}" type="number" style="width:70px;background:#2c2c2e;border:1px solid #3a3a40;color:#fff;border-radius:8px;padding:6px" onchange="S().maxp1=+this.value;save()"></span><span>часть 2 <input value="${s.maxp2}" type="number" style="width:70px;background:#2c2c2e;border:1px solid #3a3a40;color:#fff;border-radius:8px;padding:6px" onchange="S().maxp2=+this.value;save()"></span></div>
-  <h3>Примечание</h3><input class="setin" value="${esc(s.note||'')}" onchange="S().note=this.value;save()">`}
- if(ptab==='exp'){
-  h=`<p style="font-size:13px;color:#98989d;margin-bottom:8px">План всех предметов одним JSON. Скопируй его, если просишь меня что-то поменять, и вставь результат обратно в поле импорта.</p><textarea id="jta"></textarea>
-  <div style="margin-top:10px"><button class="pbtn main" onclick="expCopy()">Скопировать</button><button class="pbtn" onclick="expDl()">Скачать JSON</button><button class="pbtn" onclick="expImp()">Импортировать из поля выше</button><button class="pbtn dang" onclick="if(confirm('Вернуть исходный план? Все правки сотрутся')){plan=JSON.parse(JSON.stringify(DEF));save();renderPanel();render()}">Сбросить к исходному</button></div>`}
- document.getElementById('pbody').innerHTML=h;
- if(ptab==='exp')document.getElementById('jta').value=JSON.stringify(plan,null,1)}
-function editL(i,f,v){const l=S().lessons[i];if(f==='hours')l[f]=+v||(S().key==='ru'?2:2.5);else l[f]=v;save()}
-function move(i,d){const a=S().lessons,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderPanel()}
-function delL(i){S().lessons.splice(i,1);save();renderPanel()}
-function addL(){S().lessons.push({date:'',theme:'Новое занятие',block:'n',url:'',hours:S().key==='ru'?2:2.5,done:false});save();renderPanel()}
-function addH(){S().lessons.push({date:'',theme:'Каникулы — отдых полностью',block:'h',url:'',hours:0,done:false});save();renderPanel()}
-function expCopy(){const t=document.getElementById('jta');t.select();document.execCommand('copy')}
-function expDl(){const b=new Blob([document.getElementById('jta').value],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ege_plan_2027.json';a.click()}
-function expImp(){try{const p=JSON.parse(document.getElementById('jta').value);if(!p.subjects||!p.subjects.length)throw 0;plan=p;save();renderPanel();render()}catch(e){alert('Не удалось разобрать JSON — проверь текст')}}
-plan.subjects.forEach(s=>{s.maxp1=s.maxp1||{ru:29,ma:12,inf:29,ph:28}[s.key];s.maxp2=s.maxp2||{ru:21,ma:20,inf:0,ph:17}[s.key]});
+// ===== вид предмета =====
+function renderSubject(id){
+ const m=document.getElementById('main');
+ const s=SUB.find(x=>x.id===id);
+ const sv=SUBVIEW[id]||'plan';
+ let h='<div class="stabs" id="stabs">';
+ [['plan','План'],['cal','Календарь'],['pts','Баллы'],['tr','Тренажёр']].forEach(([v,l])=>{
+  h+='<button class="stab'+(sv===v?' on':'')+'" onclick="setSub(\''+id+'\',\''+v+'\')">'+l+'</button>';
+ });
+ h+='</div>';
+ if(sv==='plan')h+=planView(id);
+ else if(sv==='cal')h+=calView(id);
+ else if(sv==='pts')h+=ptsView(id);
+ else h+=trOuter(id);
+ m.innerHTML=h;
+ if(sv==='tr'&&id==='ru')ruRender();
+ if(sv==='tr'&&id!=='ru')trRender(id);
+}
+
+// ===== план/календарь/баллы =====
+function planView(id){
+ const t=new Date(todayISO()+'T00:00:00');
+ const ses=PLAN.filter(p=>p.s===id&&new Date(p.d+'T00:00:00')>=t).slice(0,10);
+ let h='<div class="card"><h3>Ближайшие занятия</h3>';
+ if(!ses.length)h+='<div style="color:var(--tx2)">Занятий впереди нет.</div>';
+ ses.forEach(p=>{
+  const d=new Date(p.d+'T00:00:00');
+  const wds=['вс','пн','вт','ср','чт','пт','сб'][d.getDay()];
+  const done=dayDone(p.d,id);
+  h+='<div class="planline"><span class="nm">'+d.getDate()+' '+['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'][d.getMonth()]+', '+wds+'</span><span class="hrs">'+p.hrs+' ч</span><span class="hrs">'+(done?'✓ закрыто':'')+'</span></div>';
+ });
+ h+='</div>';
+ return h;
+}
+function calView(id){
+ const ex=new Date(SUB.find(s=>s.id===id).exam.split('.').reverse().join('-')+'T00:00:00');
+ const t=new Date(todayISO()+'T00:00:00');
+ const tot=PLAN.filter(p=>p.s===id).length;
+ const done=PLAN.filter(p=>p.s===id&&new Date(p.d+'T00:00:00')<t&&dayDone(p.d,id)===true).length;
+ const left=Math.max(0,Math.round((ex-t)/86400000));
+ return '<div class="card"><h3>Календарь</h3><div class="bigrow">'+
+ '<div class="bigcell"><div class="lab">Пройдено</div><div class="bignum">'+done+'</div><div style="color:var(--tx2);font-size:12px">из '+tot+' занятий</div></div>'+
+ '<div class="bigcell"><div class="lab">Осталось до экзамена</div><div class="bignum">'+left+'</div><div style="color:var(--tx2);font-size:12px">'+daysWord(left)+'</div></div>'+
+ '</div></div>';
+}
+function ptsView(id){
+ const p=(S.pts||{})[id]||[];
+ let h='<div class="card"><h3>Баллы</h3><div style="color:var(--tx2);font-size:13px;margin-bottom:12px">Отмечай пробные результаты — и следи за ростом.</div>';
+ h+='<div class="planline"><input class="hrsin" id="pts_'+id+'" type="number" min="0" max="100" placeholder="балл"><button class="stab" onclick="addPts(\''+id+'\')">Записать</button></div>';
+ if(!p.length)h+='<div style="color:var(--tx2);margin-top:10px">Пока пусто.</div>';
+ else{p.forEach((v,i)=>{h+='<div class="planline"><span>Попытка '+(i+1)+'</span><span class="hrs">'+v+' балл(ов)</span></div>'});}
+ h+='</div>';
+ return h;
+}
+function addPts(id){
+ const v=document.getElementById('pts_'+id).value;
+ if(v==='')return;
+ S.pts=S.pts||{};S.pts[id]=(S.pts[id]||[]).concat([+v]);
+ save();render();
+}
+
+// ===== тренажёр: общий каркас =====
+function trOuter(id){
+ return '<div class="card" id="trbox"></div>';
+}
+function trState(id){
+ S.trs=S.trs||{};S.trs[id]=S.trs[id]||{ok:0,ans:0,cur:0,curTask:null,sh:false};
+ return S.trs[id];
+}
+function trRender(id){
+ const st=trState(id);
+ const s=SUB.find(x=>x.id===id);
+ const box=document.getElementById('trbox');
+ let h='<h3>Тренажёр · '+s.nm+'</h3><div class="bigrow" style="margin-bottom:14px">'+
+ '<div class="bigcell"><div class="lab">Верных</div><div class="bignum">'+st.ok+'</div><div style="color:var(--tx2);font-size:12px">из '+st.ans+' ответов</div></div>'+
+ '<div class="bigcell"><div class="lab">Серия</div><div class="bignum">'+st.cur+'</div><div style="color:var(--tx2);font-size:12px">рекорд: '+(S.rec[id]||0)+'</div></div></div>';
+ if(!st.sh){
+  if(st.curTask)h+=trTaskHtml(st.curTask,id);
+  h+='<button class="stab" onclick="trNext(\''+id+'\')">'+(st.curTask?'Пропустить':'Новое задание')+'</button>';
+ }else{
+  h+=trTaskHtml(st.curTask,id,true);
+  h+='<button class="stab" onclick="trNext(\''+id+'\')">Дальше</button>';
+ }
+ box.innerHTML=h;
+}
+function trTaskHtml(t,id,sh){
+ if(t.o){
+  let h='<div style="font-size:15px;line-height:1.55;margin-bottom:12px">'+t.q+'</div><div class="row">';
+  t.o.forEach((o,i)=>{
+   let cs='stab';
+   if(sh){if(i===t.oi)cs+=' on';if(t.user===i&&i!==t.oi)cs='stab" style="border-color:var(--bad);color:var(--bad)'}
+   h+='<button class="'+cs+'" onclick="trAns(\''+id+'\','+i+')">'+o+'</button>';
+  });
+  h+='</div>';
+  if(sh)h+='<div style="margin-top:12px;color:'+(t.ok?'var(--ok)':'var(--bad)')+';font-size:14px">'+(t.ok?'Верно!':'Неверно.')+'</div><div style="margin-top:8px;color:var(--tx2);font-size:13.5px;line-height:1.5">'+t.e+'</div>';
+  return h;
+ }
+ let h='<div style="font-size:15px;line-height:1.55;margin-bottom:12px">'+t.q+'</div><div class="row">'+
+  '<input class="hrsin" id="trin" style="width:130px" value="'+(t.user||'')+'" '+(sh?'disabled':'')+'>'+
+  (sh?'':'<button class="stab" onclick="trAns(\''+id+'\',null)">Проверить</button>')+'</div>';
+ if(sh)h+='<div style="margin-top:12px;color:'+(t.ok?'var(--ok)':'var(--bad)')+';font-size:14px">'+(t.ok?'Верно!':'Неверно. Правильный ответ: '+t.a)+'</div><div style="margin-top:8px;color:var(--tx2);font-size:13.5px;line-height:1.5">'+t.e+'</div>';
+ return h;
+}
+function trNext(id){
+ const st=trState(id);
+ const g=GEN[id];const t=g[Math.floor(Math.random()*g.length)]();
+ st.curTask=t;st.sh=false;save();trRender(id);
+}
+function trAns(id,oi){
+ const st=trState(id);const t=st.curTask;if(!t||st.sh)return;
+ let ok;
+ if(t.o){t.user=oi;ok=oi===t.oi;t.ok=ok}
+ else{
+  const v=normAns(document.getElementById('trin').value);
+  t.user=v;ok=normAns(String(t.a))===v;t.ok=ok;
+ }
+ st.ans++;st.cur=ok?st.cur+1:0;
+ if(ok)st.ok++;
+ if(st.cur>(S.rec[id]||0))S.rec[id]=st.cur;
+ st.sh=true;save();trRender(id);
+}
+function normAns(x){
+ return String(x).toLowerCase().replace(/ё/g,'е').replace(/[\s,;]+/g,'').trim();
+}
+
+// ===== генераторы =====
+const GEN={
+ ma:[
+  ()=>{const a=2+Math.floor(Math.random()*7),b=1+Math.floor(Math.random()*15),c=a+b+Math.floor(Math.random()*20);
+   return{q:'Решите уравнение: '+a+'x + '+b+' = '+c+'. В ответе запишите корень.',a:String((c-b)/a),e:'Переносим слагаемое: '+a+'x = '+(c-b)+', значит x = '+(c-b)+' ÷ '+a+' = '+((c-b)/a)+'.'}},
+  ()=>{const p=[10,20,25,40,50][Math.floor(Math.random()*5)],old=200+Math.floor(Math.random()*40)*10;
+   const nw=old*(1+p/100);
+   return{q:'Цену на товар повысили на '+p+'%, и она стала '+nw+' рублей. Какой была первоначальная цена? (в рублях)',a:String(old),e:'Первоначальная цена: '+nw+' ÷ '+(1+p/100)+' = '+old+' рублей.'}},
+  ()=>{const tr=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[7,24,25]][Math.floor(Math.random()*6)];
+   return{q:'Катеты прямоугольного треугольника равны '+tr[0]+' и '+tr[1]+'. Найдите гипотенузу.',a:String(tr[2]),e:'По теореме Пифагора: c = √('+tr[0]+'² + '+tr[1]+'²) = '+tr[2]+'.'}},
+  ()=>{const n=5,base=20+Math.floor(Math.random()*30),delta=-6+Math.floor(Math.random()*13);
+   const s=base*n+delta;
+   return{q:'Среднее арифметическое '+n+' чисел равно '+base+'. Одно из чисел заменили, и среднее стало '+(base+delta/n)+'. На сколько изменилось заменённое число?',a:String(delta),e:'Сумма изменилась на '+delta+', значит заменённое число изменилось на '+delta+'.'}}
+ ],
+ in:[
+  ()=>{let x=1+Math.floor(Math.random()*1000);return{q:'Сколько единиц в двоичной записи числа '+x+'?',a:String(x.toString(2).split('1').length-1),e:'Двоичная запись: '+x.toString(2)+'. Единиц — '+x.toString(2).split('1').length-1+'.'}},
+  ()=>{const x=Math.floor(Math.random()*500)+1;return{q:'Переведите число '+x+' в двоичную систему счисления. В ответе запишите только двоичную запись.',a:x.toString(2),e:x+'₁₀ = '+x.toString(2)+'₂.'}},
+  ()=>{const kb=[2,4,8,16,32][Math.floor(Math.random()*5)],v=[1024,2048,4096][Math.floor(Math.random()*3)];
+   const sec=kb*8*1024/v;
+   return{q:'Файл размером '+kb+' Кбайт передаётся со скоростью '+v+' бит/с. Сколько секунд займёт передача?',a:String(sec),e:kb+' Кбайт = '+kb*8*1024+' бит. Время = '+kb*8*1024+' ÷ '+v+' = '+sec+' с.'}},
+  ()=>{const a=10+Math.floor(Math.random()*50),b=a+30+Math.floor(Math.random()*40),s=1+Math.floor(Math.random()*5);
+   let cnt=0;const digits=n=>String(n).split('').reduce((x,d)=>x+ +d,0);
+   for(let i=a;i<=b;i++)if(digits(i)===s)cnt++;
+   return{q:'Сколько чисел из диапазона от '+a+' до '+b+' имеют сумму цифр, равную '+s+'?',a:String(cnt),e:'Проверяем каждое число диапазона: подходит '+cnt+' чисел.'}}
+ ],
+ ph:[
+  ()=>{const v=[5,10,15,20,25][Math.floor(Math.random()*5)],t=[2,3,4,6][Math.floor(Math.random()*4)];
+   return{q:'Автомобиль движется со скоростью '+v+' м/с. Какой путь он пройдёт за '+t+' с? (в метрах)',a:String(v*t),e:'s = v·t = '+v+' · '+t+' = '+(v*t)+' м.'}},
+  ()=>{const m=[2,3,4,5,8][Math.floor(Math.random()*5)],a=[1,2,3,5][Math.floor(Math.random()*4)];
+   return{q:'Тело массой '+m+' кг движется с ускорением '+a+' м/с². Найдите равнодействующую силу. (в ньютонах)',a:String(m*a),e:'Второй закон Ньютона: F = m·a = '+m+' · '+a+' = '+(m*a)+' Н.'}},
+  ()=>{const a=[2,3,4][Math.floor(Math.random()*3)],t=[2,3,4,5][Math.floor(Math.random()*4)];
+   const s=a*t*t/2;
+   return{q:'Тело из состояния покоя движется с ускорением '+a+' м/с². Какой путь оно пройдёт за '+t+' с? (в метрах)',a:String(s),e:'s = a·t²/2 = '+a+' · '+t+'² / 2 = '+s+' м.'}},
+  ()=>{const m=[1,2,3,5][Math.floor(Math.random()*5)],dt=[10,20,30,50][Math.floor(Math.random()*4)];
+   const Q=4200*m*dt;
+   return{q:'Какое количество теплоты нужно, чтобы нагреть '+m+' кг воды на '+dt+' °C? (c воды = 4200 Дж/(кг·°C); в джоулях)',a:String(Q),e:'Q = c·m·Δt = 4200 · '+m+' · '+dt+' = '+Q+' Дж.'}}
+ ]
+};
+
+// ===== русский тренажёр =====
+const RUNAMES={1:'Текст 1',2:'Текст 2',3:'Текст 3',4:'Ударение',5:'Паронимы',6:'Лексика',7:'Морфология',8:'Синтаксис',9:'Ошибки',10:'Приставки',11:'Суффиксы',12:'Окончания',13:'НЕ и НИ',14:'Дефис',15:'Н и НН',16:'Одна запятая',17:'Обособления',18:'Вводные',19:'Придаточные',20:'Сложное',21:'Тире',22:'Выразительность',23:'Содержание',24:'Утверждения',25:'Фразеологизм',26:'Средства связи'};
+RUNAMES[9]='Ошибки';
+function ruTabs(){
+ let h='<div class="stabs">';
+ for(let n=1;n<=26;n++){
+  const st=S.ru[n]||{ok:0,ans:0};
+  h+='<button class="stab" onclick="ruOpen('+n+')">№'+n+'<br><span style="font-size:10px;color:var(--tx2)">'+(st.ans?st.ok+'/'+st.ans:'—')+'</span></button>';
+ }
+ return h+'</div>';
+}
+function ruOpen(n){
+ S.ruCur=n;save();ruRender();
+}
+function ruRender(){
+ const box=document.getElementById('trbox');if(!box)return;
+ const n=S.ruCur||1;const list=BANK[n]||[];
+ const st=S.ru[n]||{ok:0,ans:0};
+ let h='<h3>Тренажёр · Русский язык</h3>';
+ h+='<div style="color:var(--tx2);font-size:12.5px;margin-bottom:12px">Отвечено '+st.ans+' из '+list.length+' · верных '+st.ok+'</div>';
+ h+=ruTabs();
+ const ci=(S.ruIdx||{})[n]||0;
+ if(!list.length){box.innerHTML=h+'<div style="color:var(--tx2)">Задания готовятся.</div>';return}
+ const t=list[ci%list.length];
+ h+='<div style="font-size:15px;line-height:1.6;margin:16px 0 12px">'+t.q+'</div>';
+ h+='<div class="row"><input class="hrsin" id="ruin" style="width:170px" placeholder="ответ">'+
+ '<button class="stab" onclick="ruAns()">Проверить</button></div>';
+ h+='<div id="rures"></div>';
+ h+='<div class="row" style="margin-top:12px"><button class="stab" onclick="ruSkip(1)">Пропустить</button>'+
+ '<button class="stab" onclick="ruReset('+n+')">Пройти заново</button></div>';
+ box.innerHTML=h;
+}
+function ruAns(){
+ const n=S.ruCur||1;const t=BANK[n][((S.ruIdx||{})[n]||0)%BANK[n].length];
+ const v=normAns(document.getElementById('ruin').value);
+ const right=Array.isArray(t.a)?t.a.some(x=>normAns(x)===v):normAns(t.a)===v;
+ S.ru[n]=S.ru[n]||{ok:0,ans:0};
+ S.ru[n].ans++;if(right)S.ru[n].ok++;
+ const r=document.getElementById('rures');
+ r.innerHTML='<div style="margin-top:12px;color:'+(right?'var(--ok)':'var(--bad)')+';font-size:14px">'+
+  (right?'Верно!':'Неверно. Правильный ответ: '+(Array.isArray(t.a)?t.a[0]:t.a))+'</div>'+
+  '<div style="margin-top:8px;color:var(--tx2);font-size:13.5px;line-height:1.5">'+t.e+'</div>'+
+  '<div class="row" style="margin-top:12px"><button class="stab" onclick="ruSkip(0)">Дальше</button></div>';
+ document.getElementById('ruin').disabled=true;
+ save();
+}
+function ruSkip(inc){
+ const n=S.ruCur||1;
+ S.ruIdx=S.ruIdx||{};S.ruIdx[n]=((S.ruIdx[n]||0)+1)%BANK[n].length;
+ save();ruRender();
+}
+function ruReset(n){
+ S.ru[n]={ok:0,ans:0};S.ruIdx=S.ruIdx||{};delete S.ruIdx[n];
+ save();ruRender();
+}
+
+// ===== орнамент =====
+function drawOrns(){
+ const w=document.getElementById('orns');
+ const L='<svg class="orn-l" width="120" viewBox="0 0 120 900" preserveAspectRatio="none">'+
+ '<path d="M10 40 C 40 90, 10 140, 40 190 C 70 240, 10 290, 40 340 C 70 390, 10 440, 40 490 C 70 540, 10 590, 40 640 C 70 690, 10 740, 40 790" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<circle cx="60" cy="200" r="26" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<circle cx="60" cy="200" r="44" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<circle cx="60" cy="200" r="62" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<ellipse cx="60" cy="520" rx="16" ry="46" stroke="#fff" fill="none" stroke-width="2" transform="rotate(30 60 520)"/>'+
+ '<ellipse cx="60" cy="520" rx="16" ry="46" stroke="#fff" fill="none" stroke-width="2" transform="rotate(-30 60 520)"/>'+
+ '<ellipse cx="60" cy="520" rx="16" ry="46" stroke="#fff" fill="none" stroke-width="2" transform="rotate(90 60 520)"/>'+
+ '<circle cx="60" cy="520" r="4" fill="#fff"/>'+
+ '<text x="30" y="700" fill="#fff" font-size="26">∫</text>'+
+ '<text x="66" y="700" fill="#fff" font-size="22">π</text>'+
+ '<text x="52" y="760" fill="#fff" font-size="26">Σ</text>'+
+ '</svg>';
+ const R='<svg class="orn-r" width="120" viewBox="0 0 120 900" preserveAspectRatio="none">'+
+ '<path d="M20 60 L20 130 L90 130 Z M20 60 L20 70 M20 70 L28 70" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<rect x="22" y="200" width="76" height="54" rx="6" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<rect x="42" y="254" width="36" height="10" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<path d="M60 380 L34 440 L54 440 L44 500 L74 430 L54 430 Z" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<circle cx="60" cy="600" r="20" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '<circle cx="60" cy="634" r="20" stroke="#fff" fill="none" stroke-width="2"/>'+
+ '</svg>';
+ w.innerHTML=L+R;
+}
+
+// ===== запуск =====
+load();
+drawOrns();
 render();
 </script></body></html>
